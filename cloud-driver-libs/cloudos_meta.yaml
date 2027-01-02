@@ -47,8 +47,8 @@ ALIBABA:
   credentialcsp: AccessKeyId / AccessKeySecret
   rootdisktype: cloud_essd / cloud_efficiency / cloud / cloud_ssd
   #rootdisktype: cloud_efficiency / cloud / cloud_ssd
-  rootdisksize: cloud_essd|20|32768|GB / cloud_efficiency|20|32768|GB / cloud|5|2000|GB / cloud_ssd|20|32768|GB
-  #rootdisksize: cloud_efficiency|20|32768|GB / cloud|5|2000|GB / cloud_ssd|20|32768|GB
+  rootdisksize: cloud_essd|20|32768|GiB / cloud_efficiency|20|32768|GiB / cloud|5|2000|GiB / cloud_ssd|20|32768|GiB
+  #rootdisksize: cloud_efficiency|20|32768|GiB / cloud|5|2000|GiB / cloud_ssd|20|32768|GiB
   disktype: cloud / cloud_efficiency / cloud_ssd / cloud_essd
   disksize: cloud|5|2000|GB / cloud_efficiency|20|32768|GB / cloud_ssd|20|32768|GB / cloud_essd_PL0|40|32768|GB / cloud_essd_PL1|20|32768|GB / cloud_essd_PL2|461|32768|GB / cloud_essd_PL3|1261|32768|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -61,7 +61,7 @@ TENCENT:
   credentialcsp: SecretId / SecretKey
   #rootdisktype: CLOUD_PREMIUM / LOCAL_BASIC / LOCAL_SSD / CLOUD_BASIC / CLOUD_SSD
   rootdisktype: CLOUD_PREMIUM / CLOUD_SSD
-  rootdisksize: CLOUD_PREMIUM|50|16000|GB / CLOUD_SSD|50|16000|GB
+  rootdisksize: CLOUD_PREMIUM|50|16000|GiB / CLOUD_SSD|50|16000|GiB
   disktype: CLOUD_PREMIUM / CLOUD_SSD / CLOUD_HSSD / CLOUD_BASIC / CLOUD_TSSD
   disksize: CLOUD_PREMIUM|10|32000|GB / CLOUD_SSD|20|32000|GB / CLOUD_HSSD|20|32000|GB / CLOUD_BASIC|10|32000|GB / CLOUD_TSSD|10|32000|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -73,7 +73,7 @@ IBM:
   credential: ApiKey
   credentialcsp: ApiKey
   rootdisktype: general-purpose / sdp
-  rootdisksize: general-purpose|100|250|GB / sdp|100|250|GB
+  rootdisksize: general-purpose|100|250|GiB / sdp|100|250|GiB
   disktype: general-purpose / 5iops-tier / 10iops-tier / sdp
   disksize: general-purpose|10|16000|GB / 5iops-tier|10|9600|GB / 10iops-tier|10|4800|GB / sdp|1|32000|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -85,7 +85,7 @@ ORACLE:
   credential: TenantId / ClientId / ClientSecret / StsToken / ProjectID
   credentialcsp: tenancy_ocid / user_ocid / private_key_pem / fingerprint / compartment_ocid
   rootdisktype: default
-  rootdisksize: default|50|32768|GB
+  rootdisksize: default|50|32768|GiB
   disktype: default
   disksize: default|50|32768|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -106,7 +106,7 @@ NCP:
   # KVM block storage only: FB1/FB2 are HDD, CB1/CB2 are SSD; FB1/FB2 cannot be a root disk.
   # HDD and SSD are still accepted as aliases of FB1 and CB1.
   rootdisktype: CB1 / CB2
-  rootdisksize: CB1|10|2000|GB / CB2|10|2000|GB
+  rootdisksize: CB1|10|2000|GiB / CB2|10|2000|GiB
   disktype: FB1 / FB2 / CB1 / CB2
   disksize: FB1|100|16380|GB / FB2|100|16380|GB / CB1|10|16380|GB / CB2|10|16380|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -117,7 +117,7 @@ NHN:
   credential: IdentityEndpoint / Username / Password / DomainName / TenantId
   credentialcsp: IdentityEndpoint / Username / Password / DomainName / TenantId
   rootdisktype: General_HDD / General_SSD
-  rootdisksize: General_HDD|20|1000|GB / General_SSD|20|1000|GB
+  rootdisksize: General_HDD|20|1000|GiB / General_SSD|20|1000|GiB
   disktype: General_HDD / General_SSD
   disksize: General_HDD|10|2000|GB / General_SSD|10|2000|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -128,7 +128,7 @@ KTCLASSIC:
   credential: ClientId / ClientSecret
   credentialcsp: API_Key / Secret_Key
   rootdisktype: HDD / SSD
-  rootdisksize: HDD|20|50|GB / SSD|20|50|GB
+  rootdisksize: HDD|20|50|GiB / SSD|20|50|GiB
   disktype: HDD / SSD-Provisioned
   disksize: HDD|10|500|GB / SSD-Provisioned|100|800|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -139,7 +139,7 @@ KT:
   credential: IdentityEndpoint / Username / Password / DomainName / ProjectID
   credentialcsp: IdentityEndpoint / Username / Password / DomainName / ProjectID
   rootdisktype: SSD / HDD
-  rootdisksize: SSD|50|100|GB / HDD|50|100|GB
+  rootdisksize: SSD|50|100|GiB / HDD|50|100|GiB
   disktype: SSD / HDD
   disksize: SSD|10|2000|GB / HDD|10|2000|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS
@@ -150,7 +150,7 @@ SCP:
   credential: ClientId / ClientSecret / IdentityEndpoint
   credentialcsp: Access_Key / Secret_Key / Identity_Endpoint
   rootdisktype: SSD
-  rootdisksize: SSD|50|2000|GB
+  rootdisksize: SSD|50|2000|GiB
   disktype: SSD
   disksize: SSD|10|2000|GB
   # idmaxlength: VPC / Subnet / SecurityGroup / KeyPair / VM / NIC / PublicIP / Disk / NLB / MyImage / Cluster / NodeGroup / FileSystem / RDBMS

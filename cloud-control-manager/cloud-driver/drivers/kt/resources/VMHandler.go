@@ -134,7 +134,7 @@ func (vmHandler *KTVpcVMHandler) StartVM(vmReqInfo irs.VMReqInfo) (irs.VMInfo, e
 		keyPairId = vmReqInfo.KeyPairIID.NameId
 	}
 	if vmReqInfo.ImageType == irs.PublicImage || vmReqInfo.ImageType == "" || vmReqInfo.ImageType == "default" {
-		// Windows/Linux is resolved by the common-runtime (WindowsType). Root Disk Size default: 50GB Linux, 100GB Windows.
+		// Windows/Linux is resolved by the common-runtime (WindowsType). Root Disk Size default: 50GiB Linux, 100GiB Windows.
 		rootDiskSize = vmReqInfo.RootDiskSizeGiB
 		var createErr error
 		if vmReqInfo.WindowsType {

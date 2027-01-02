@@ -234,11 +234,11 @@ func (vmHandler *GCPVMHandler) StartVM(vmReqInfo irs.VMReqInfo) (irs.VMInfo, err
 				// Leave diskType empty so that GCP applies its default disk type
 			} else {
 				diskType = vmReqInfo.RootDiskType
-				cblogger.Infof("Root disk type %s / size %dGB; validation is delegated to GCP.", diskType, iDiskSize)
+				cblogger.Infof("Root disk type %s / size %dGiB; validation is delegated to GCP.", diskType, iDiskSize)
 			}
 
 
-			cblogger.Infof("Requested root disk size %dGB; validation is delegated to GCP.", iDiskSize)
+			cblogger.Infof("Requested root disk size %dGiB; validation is delegated to GCP.", iDiskSize)
 
 			instance.Disks[0].InitializeParams.DiskSizeGb = iDiskSize
 

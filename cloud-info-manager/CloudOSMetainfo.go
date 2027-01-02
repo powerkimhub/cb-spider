@@ -20,7 +20,7 @@ type CloudOSMetaInfo struct {
 	Credential           []string `json:"Credential" validate:"required"`           // A list of required credential keys.
 	CredentialCSP        []string `json:"CredentialCSP" validate:"required"`        // A list of credentials required by the cloud service provider (CSP).
 	RootDiskType         []string `json:"RootDiskType" validate:"required"`         // Supported root disk types (e.g., gp2, standard).
-	RootDiskSize         []string `json:"RootDiskSize" validate:"required"`         // Supported root disk sizes (in GB).
+	RootDiskSize         []string `json:"RootDiskSize" validate:"required"`         // Supported root disk sizes (in GiB).
 	DiskType             []string `json:"DiskType" validate:"required"`             // Supported additional disk types.
 	DiskSize             []string `json:"DiskSize" validate:"required"`             // Supported additional disk sizes (in GB).
 	IdMaxLength          []string `json:"IdMaxLength" validate:"required"`          // Maximum allowed length for IDs in the cloud provider.
