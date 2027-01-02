@@ -87,8 +87,8 @@ func (diskHandler *NcpVpcDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.
 	}
 
 	// Ref) https://api.ncloud-docs.com/docs/compute-vserver-storage-createblockstorageinstance
-    // KVM block storage must not have a serverInstanceNo because it is not supported to be assigned to a server at creation time.
-    // ### Bloack storage size : In case of KVM Block Storage : Min : 100, Max : 16380 GiB(in 10 GiB increments)
+	// KVM block storage must not have a serverInstanceNo because it is not supported to be assigned to a server at creation time.
+	// ### Bloack storage size : In case of KVM Block Storage : Min : 100, Max : 16380 GiB(in 10 GiB increments)
 	storageReq := vserver.CreateBlockStorageInstanceRequest{
 		RegionCode: 					ncloud.String(diskHandler.RegionInfo.Region),
 		ZoneCode: 						ncloud.String(reqZoneId), 				// *** Required for KVM block storage
@@ -752,12 +752,12 @@ func (diskHandler *NcpVpcDiskHandler) mappingDiskInfo(storage vserver.BlockStora
 			NameId: 	ncloud.StringValue(storage.BlockStorageName),
 			SystemId: 	ncloud.StringValue(storage.BlockStorageInstanceNo),
 		},
-		Zone:		 	ncloud.StringValue(storage.ZoneCode),
-		DiskSizeGiB: strconv.FormatInt((*storage.BlockStorageSize)/(1024*1024*1024), 10),
-		Status:		 	convertDiskStatus(ncloud.StringValue(storage.BlockStorageInstanceStatusName)), // Not BlockStorageInstanceStatus.Code
-		CreatedTime: 	convertedTime,
-		DiskType: 	 	diskType,
-		KeyValueList:   irs.StructToKeyValueList(storage),
+		Zone:         ncloud.StringValue(storage.ZoneCode),
+		DiskSizeGiB:  strconv.FormatInt((*storage.BlockStorageSize)/(1024*1024*1024), 10),
+		Status:       convertDiskStatus(ncloud.StringValue(storage.BlockStorageInstanceStatusName)), // Not BlockStorageInstanceStatus.Code
+		CreatedTime:  convertedTime,
+		DiskType:     diskType,
+		KeyValueList: irs.StructToKeyValueList(storage),
 	}
 
 	// While the size changes ('changingSpec'), the disk keeps its previous status and owner VM.
