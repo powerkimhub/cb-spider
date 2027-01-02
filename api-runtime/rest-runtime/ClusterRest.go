@@ -764,13 +764,13 @@ func convertNodeGroup(ngReq ClusterNodeGroupRequest) (cres.NodeGroupInfo, error)
 	}
 
 	nodeGroupInfo := cres.NodeGroupInfo{
-		IId:             cres.IID{ngReq.Name, ""},
-		ImageIID:        cres.IID{ngReq.ImageName, ""},
+		IId:             cres.IID{NameId: ngReq.Name},
+		ImageIID:        cres.IID{NameId: ngReq.ImageName},
 		VMSpecName:      ngReq.VMSpecName,
 		RootDiskType:    ngReq.RootDiskType,
 		RootDiskSizeGiB: ngReq.RootDiskSizeGiB,
 		RootDiskSize:    ngReq.RootDiskSize,
-		KeyPairIID:      cres.IID{ngReq.KeyPairName, ""},
+		KeyPairIID:      cres.IID{NameId: ngReq.KeyPairName},
 
 		OnAutoScaling:   on,
 		DesiredNodeSize: desired,
