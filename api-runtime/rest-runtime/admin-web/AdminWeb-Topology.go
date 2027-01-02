@@ -589,7 +589,7 @@ func buildTopologyData(connConfig string) ([]TopoNode, []TopoEdge, error) {
 			var ngi infoList
 			ngi.add("VM Spec", ng.VMSpecName)
 			ngi.add("Image", iidLabel(ng.ImageIID))
-			ngi.add("Root Disk", rootDiskText(ng.RootDiskType, ng.RootDiskSize, "GB", ""))
+			ngi.add("Root Disk", rootDiskText(ng.RootDiskType, ng.RootDiskSizeGiB, "GiB", ""))
 			ngi.add("KeyPair", iidLabel(ng.KeyPairIID))
 			autoScaling := "Off"
 			if ng.OnAutoScaling {
@@ -636,7 +636,7 @@ func buildTopologyData(connConfig string) ([]TopoNode, []TopoEdge, error) {
 				wi.add("Cluster", clText)
 				wi.add("VM Spec", ng.VMSpecName)
 				wi.add("Image", iidLabel(ng.ImageIID))
-				wi.add("Root Disk", rootDiskText(ng.RootDiskType, ng.RootDiskSize, "GB", ""))
+				wi.add("Root Disk", rootDiskText(ng.RootDiskType, ng.RootDiskSizeGiB, "GiB", ""))
 				wi.add("KeyPair", iidLabel(ng.KeyPairIID))
 				wi.add("Node Group Status", string(ng.Status))
 				if vmOf != nil {

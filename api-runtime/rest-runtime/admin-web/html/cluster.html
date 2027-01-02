@@ -871,7 +871,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="rootDiskSize">Root Disk Size (GB):</label>
+                        <label for="rootDiskSize">Root Disk Size (GiB):</label>
                         <input type="number" id="rootDiskSize" name="rootDiskSize">
                     </div>
 
@@ -975,7 +975,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="newRootDiskSize">Root Disk Size (GB):</label>
+                        <label for="newRootDiskSize">Root Disk Size (GiB):</label>
                         <input type="number" id="newRootDiskSize" name="newRootDiskSize">
                     </div>
 
@@ -1495,7 +1495,7 @@
                     ImageName: document.getElementById('imageName').value,
                     VMSpecName: document.getElementById('vmSpecName').value,
                     RootDiskType: document.getElementById('rootDiskType').value,
-                    RootDiskSize: document.getElementById('rootDiskSize').value,
+                    RootDiskSizeGiB: document.getElementById('rootDiskSize').value,
                     KeyPairName: selectedKeyPair,
                     OnAutoScaling: document.getElementById('onAutoScaling').value,
                     DesiredNodeSize: document.getElementById('desiredNodeSize').value,
@@ -1932,7 +1932,7 @@
                 { label: "VM Spec", value: selectedNodeGroup.VMSpecName },
                 { label: "Key Pair", value: selectedNodeGroup.KeyPairIID.NameId },
                 { label: "Root Disk Type", value: selectedNodeGroup.RootDiskType },
-                { label: "Root Disk Size", value: `${selectedNodeGroup.RootDiskSize} GB` },
+                { label: "Root Disk Size", value: `${selectedNodeGroup.RootDiskSizeGiB || selectedNodeGroup.RootDiskSize} GiB` },
                 { label: "Auto-scaling", value: selectedNodeGroup.OnAutoScaling ? "Enabled" : "Disabled" },
                 { label: "Status", value: selectedNodeGroup.Status },
                 { label: "Min Node Size", value: selectedNodeGroup.MinNodeSize },
@@ -2003,7 +2003,7 @@
                         { label: "Security Groups", value: node.SecurityGroupIIds?.map(sg => sg.NameId || sg.SystemId).join(', ') || 'N/A' },
                         { label: "Key Pair", value: node.KeyPairIId?.NameId || 'N/A' },
                         { label: "Root Disk Type", value: node.RootDiskType || 'N/A' },
-                        { label: "Root Disk Size (GB)", value: node.RootDiskSize || 'N/A' },
+                        { label: "Root Disk Size (GiB)", value: node.RootDiskSizeGiB || node.RootDiskSize || 'N/A' },
                         { label: "Root Device Name", value: node.RootDeviceName || 'N/A' },
                         { label: "Block Disk", value: node.VMBlockDisk || 'N/A' },
                         { label: "Network Interface", value: node.NetworkInterface || 'N/A' },
@@ -2278,7 +2278,7 @@
                 ImageName: document.getElementById('newImageName').value,
                 VMSpecName: document.getElementById('newVmSpecName').value,
                 RootDiskType: document.getElementById('newRootDiskType').value,
-                RootDiskSize: document.getElementById('newRootDiskSize').value,
+                RootDiskSizeGiB: document.getElementById('newRootDiskSize').value,
                 KeyPairName: document.getElementById('newKeyPairSelect').value,
                 OnAutoScaling: document.getElementById('newOnAutoScaling').value,
                 DesiredNodeSize: document.getElementById('newDesiredNodeSize').value,

@@ -158,8 +158,8 @@ func validateNodeGroup(ngl []irs.NodeGroupInfo) error {
 			return ErrNodeGroupVMSpecEmpty
 		}
 
-		if nodeGroup.RootDiskSize != "" && strings.ToLower(nodeGroup.RootDiskSize) != "default" {
-			_, err := strconv.Atoi(nodeGroup.RootDiskSize)
+		if nodeGroup.RootDiskSizeGiB != "" && strings.ToLower(nodeGroup.RootDiskSizeGiB) != "default" {
+			_, err := strconv.Atoi(nodeGroup.RootDiskSizeGiB)
 			if err != nil {
 				return ErrInvalidNodeGroupDiskSize
 			}
@@ -265,8 +265,8 @@ func (ClusterHandler *GCPClusterHandler) CreateCluster(clusterReqInfo irs.Cluste
 
 			nodeConfig := container.NodeConfig{}
 
-			if reqNodeGroup.RootDiskSize != "" && !strings.EqualFold(reqNodeGroup.RootDiskSize, "default") {
-				diskSize, err := strconv.ParseInt(reqNodeGroup.RootDiskSize, 10, 64)
+			if reqNodeGroup.RootDiskSizeGiB != "" && !strings.EqualFold(reqNodeGroup.RootDiskSizeGiB, "default") {
+				diskSize, err := strconv.ParseInt(reqNodeGroup.RootDiskSizeGiB, 10, 64)
 				if err != nil {
 					return irs.ClusterInfo{}, err
 				}
@@ -479,8 +479,8 @@ func (ClusterHandler *GCPClusterHandler) AddNodeGroup(clusterIID irs.IID, nodeGr
 
 	nodeConfig := container.NodeConfig{}
 
-	if nodeGroupReqInfo.RootDiskSize != "" && !strings.EqualFold(nodeGroupReqInfo.RootDiskSize, "default") {
-		diskSize, err := strconv.ParseInt(nodeGroupReqInfo.RootDiskSize, 10, 64)
+	if nodeGroupReqInfo.RootDiskSizeGiB != "" && !strings.EqualFold(nodeGroupReqInfo.RootDiskSizeGiB, "default") {
+		diskSize, err := strconv.ParseInt(nodeGroupReqInfo.RootDiskSizeGiB, 10, 64)
 		if err != nil {
 			return irs.NodeGroupInfo{}, err
 		}
@@ -1122,7 +1122,7 @@ func mappingNodeGroupInfo(nodePool *container.NodePool) (NodeGroupInfo irs.NodeG
 	nodeGroupInfo.ImageIID = irs.IID{NameId: imageType, SystemId: imageType}
 	nodeGroupInfo.VMSpecName = nodePool.Config.MachineType
 
-	nodeGroupInfo.RootDiskSize = strconv.FormatInt(nodePool.Config.DiskSizeGb, 10)
+	nodeGroupInfo.RootDiskSizeGiB = strconv.FormatInt(nodePool.Config.DiskSizeGb, 10)
 	nodeGroupInfo.RootDiskType = nodePool.Config.DiskType
 
 	// 2025-03-13 Changed to use StructToKeyValueList. InstanceGroup_idx and GCP_PMKS_KEYPAIR_KEY are kept

@@ -1487,6 +1487,9 @@ func fetchResourceInfoList(handler interface{}, rsType cres.RSType) ([]interface
 		return convertToInterfaceSlice(infoList), err
 	case cres.CLUSTER:
 		infoList, err := handler.(cres.ClusterHandler).ListCluster()
+		for _, info := range infoList {
+			cres.FillClusterNodeGroupRootDiskSize(info)
+		}
 		return convertToInterfaceSlice(infoList), err
 	case cres.RDBMS:
 		infoList, err := handler.(cres.RDBMSHandler).ListRDBMS()
@@ -2021,6 +2024,7 @@ func GetCSPResourceInfo(connectionName string, rsType string, systemID string) (
 			cblog.Error(err)
 			return nil, err
 		}
+		cres.FillClusterNodeGroupRootDiskSize(&result)
 		jsonResult, _ = json.Marshal(result)
 	case RDBMS:
 		result, err := handler.(cres.RDBMSHandler).GetRDBMS(iid)

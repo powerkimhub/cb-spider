@@ -562,7 +562,7 @@ func (ach *AlibabaClusterHandler) AddNodeGroup(clusterIID irs.IID, nodeGroupReqI
 	minInstances := int64(nodeGroupReqInfo.MinNodeSize)
 	instanceTypes := []string{nodeGroupReqInfo.VMSpecName}
 	systemDiskCategory := nodeGroupReqInfo.RootDiskType
-	systemDiskSize, _ := strconv.ParseInt(nodeGroupReqInfo.RootDiskSize, 10, 64)
+	systemDiskSize, _ := strconv.ParseInt(nodeGroupReqInfo.RootDiskSizeGiB, 10, 64)
 
 	// KeyPair: Alibaba uses KeyPairName as both NameId and SystemId, so use SystemId
 	keyPair := nodeGroupReqInfo.KeyPairIID.SystemId
@@ -1111,9 +1111,9 @@ func (ach *AlibabaClusterHandler) getNodeGroupInfo(clusterId, nodeGroupId string
 			NameId:   tea.StringValue(nodepool.ScalingGroup.ImageType),
 			SystemId: tea.StringValue(nodepool.ScalingGroup.ImageId),
 		},
-		VMSpecName:   vmSpecName,
-		RootDiskType: tea.StringValue(nodepool.ScalingGroup.SystemDiskCategory),
-		RootDiskSize: strconv.FormatInt(tea.Int64Value(nodepool.ScalingGroup.SystemDiskSize), 10),
+		VMSpecName:      vmSpecName,
+		RootDiskType:    tea.StringValue(nodepool.ScalingGroup.SystemDiskCategory),
+		RootDiskSizeGiB: strconv.FormatInt(tea.Int64Value(nodepool.ScalingGroup.SystemDiskSize), 10),
 		KeyPairIID: irs.IID{
 			NameId:   tea.StringValue(nodepool.ScalingGroup.KeyPair),
 			SystemId: tea.StringValue(nodepool.ScalingGroup.KeyPair),
@@ -1418,7 +1418,7 @@ func getNodepoolsFromNodeGroupList(nodeGroupInfoList []irs.NodeGroupInfo, runtim
 		minInstances := ngInfo.MinNodeSize
 		instanceTypes := []string{ngInfo.VMSpecName}
 		systemDiskCategory := ngInfo.RootDiskType
-		systemDiskSize, _ := strconv.ParseInt(ngInfo.RootDiskSize, 10, 64)
+		systemDiskSize, _ := strconv.ParseInt(ngInfo.RootDiskSizeGiB, 10, 64)
 		keyPair := ngInfo.KeyPairIID.NameId
 		imageId := ngInfo.ImageIID.NameId
 		if strings.EqualFold(imageId, "") || strings.EqualFold(imageId, "default") {

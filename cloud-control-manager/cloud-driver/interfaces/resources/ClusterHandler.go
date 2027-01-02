@@ -11,7 +11,12 @@
 
 package resources
 
-import "time"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+)
 
 // -------- Const
 type ClusterStatus string
@@ -75,7 +80,13 @@ type NodeGroupInfo struct {
 	ImageIID     IID    `json:"ImageIID" validate:"required"`
 	VMSpecName   string `json:"VMSpecName" validate:"required" example:"t3.medium"`
 	RootDiskType string `json:"RootDiskType,omitempty" validate:"omitempty"`
-	RootDiskSize string `json:"RootDiskSize,omitempty" validate:"omitempty" example:"50"` // in GB
+	// RootDiskSizeGiB: node root disk size in GiB (2^30 bytes), the unit of the CSP disk APIs; the primary field.
+	// Request: "", "default", "50", ... Response: set by the driver.
+	RootDiskSizeGiB string `json:"RootDiskSizeGiB,omitempty" validate:"omitempty" example:"50"`
+	// RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB in responses.
+	RootDiskSizeGB string `json:"RootDiskSizeGB,omitempty" validate:"omitempty" example:"54"`
+	// RootDiskSize: legacy alias of RootDiskSizeGiB with the same GiB value, kept for backward compatibility.
+	RootDiskSize string `json:"RootDiskSize,omitempty" validate:"omitempty" example:"50"`
 	KeyPairIID   IID    `json:"KeyPairIID" validate:"required"`
 
 	// Scaling config.
@@ -193,4 +204,56 @@ type ClusterHandler interface {
 	EnableStorageDriver(clusterIID IID, kind StorageDriverKind, version string) (StorageDriverInfo, error)
 	// DisableStorageDriver removes the driver components and keeps volumes and cloud resources.
 	DisableStorageDriver(clusterIID IID, kind StorageDriverKind) (bool, error)
+}
+
+// NormalizeNodeGroupRootDiskSizeRequest resolves the requested node root disk size of a NodeGroup
+// create request. RootDiskSizeGiB is the primary field and RootDiskSize is its legacy alias kept
+// for backward compatibility: both hold the same value in GiB. The caller may set either one; if
+// both are set, they must be equal ("default" matches "default" in any case). On success both
+// fields hold the same value and RootDiskSizeGB is cleared, as it is a response-only field.
+func NormalizeNodeGroupRootDiskSizeRequest(info *NodeGroupInfo) error {
+	if info == nil {
+		return nil
+	}
+	gib := strings.TrimSpace(info.RootDiskSizeGiB)
+	legacy := strings.TrimSpace(info.RootDiskSize)
+	if gib != "" && legacy != "" && !sameRootDiskSize(gib, legacy) {
+		return fmt.Errorf("NodeGroup '%s': RootDiskSizeGiB (%s) and RootDiskSize (%s) differ: RootDiskSize is a legacy alias of RootDiskSizeGiB (both in GiB); set only RootDiskSizeGiB", info.IId.NameId, gib, legacy)
+	}
+	if gib == "" {
+		gib = legacy
+	}
+	info.RootDiskSizeGiB = gib
+	info.RootDiskSize = gib
+	info.RootDiskSizeGB = ""
+	return nil
+}
+
+// FillNodeGroupRootDiskSize makes RootDiskSizeGiB and its legacy alias RootDiskSize hold the same
+// value in a NodeGroup response, and derives RootDiskSizeGB (decimal GB) from RootDiskSizeGiB.
+// Drivers set RootDiskSizeGiB; RootDiskSize is only a fallback for a driver that did not. A value
+// that is not a number (empty, or a "not retrievable" text) is copied to RootDiskSizeGB as it is.
+func FillNodeGroupRootDiskSize(info *NodeGroupInfo) {
+	if info == nil {
+		return
+	}
+	if info.RootDiskSizeGiB == "" {
+		info.RootDiskSizeGiB = info.RootDiskSize
+	}
+	info.RootDiskSize = info.RootDiskSizeGiB
+	if gib, err := strconv.ParseFloat(info.RootDiskSizeGiB, 64); err == nil && gib >= 0 {
+		info.RootDiskSizeGB = ConvertSizeGiBToGB(info.RootDiskSizeGiB)
+	} else {
+		info.RootDiskSizeGB = info.RootDiskSizeGiB
+	}
+}
+
+// FillClusterNodeGroupRootDiskSize applies FillNodeGroupRootDiskSize to every NodeGroup of a Cluster response.
+func FillClusterNodeGroupRootDiskSize(info *ClusterInfo) {
+	if info == nil {
+		return
+	}
+	for idx := range info.NodeGroupList {
+		FillNodeGroupRootDiskSize(&info.NodeGroupList[idx])
+	}
 }

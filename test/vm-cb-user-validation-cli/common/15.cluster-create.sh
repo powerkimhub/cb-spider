@@ -34,7 +34,7 @@ NG_INFO='{
     "ImageName": "'"${NODEGROUP_IMAGE_NAME}"'",
     "VMSpecName": "'"${NODEGROUP_SPEC_NAME}"'",
     "RootDiskType": "'"${NODEGROUP_ROOT_DISK_TYPE}"'",
-    "RootDiskSize": "'"${NODEGROUP_ROOT_DISK_SIZE}"'",
+    "RootDiskSizeGiB": "'"${NODEGROUP_ROOT_DISK_SIZE}"'",
     "KeyPairName": "'"${KEYPAIR_NAME}"'",
     "OnAutoScaling": "'"${NODEGROUP_ON_AUTO_SCALING}"'",
     "DesiredNodeSize": "'"${NODEGROUP_DESIRED_NODE_SIZE}"'",

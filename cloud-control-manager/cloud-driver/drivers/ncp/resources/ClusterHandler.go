@@ -49,7 +49,7 @@ const (
 	// a substring match would also hit GPU images such as "ubuntu-22.04-nks-gpu".
 	defaultNodeImageName = "ubuntu-22.04-nksw"
 
-	// KVM node pool storageSize bounds in GB (NKS createCluster / nodePool API).
+	// KVM node pool storageSize bounds in GiB (NKS createCluster / nodePool API).
 	nodeStorageSizeMinGB     = 100
 	nodeStorageSizeMaxGB     = 2000
 	nodeStorageSizeDefaultGB = 100
@@ -760,7 +760,7 @@ func (nvch *NcpVpcClusterHandler) convertCluster(targetCluster *vnks.Cluster) (i
 			DesiredNodeSize: int(ncloud.Int32Value(np.NodeCount)),
 			MinNodeSize:     minNodeSize,
 			MaxNodeSize:     maxNodeSize,
-			RootDiskSize:    fmt.Sprintf("%d", ncloud.Int32Value(np.StorageSize)),
+			RootDiskSizeGiB: fmt.Sprintf("%d", ncloud.Int32Value(np.StorageSize)),
 			KeyPairIID:      irs.IID{NameId: ncloud.StringValue(targetCluster.LoginKeyName), SystemId: ncloud.StringValue(targetCluster.LoginKeyName)}, // NCP KeyPair SystemId is its name
 			OnAutoScaling:   onAutoScaling,
 			Status:          convertNCPNodePoolStatus(ncloud.StringValue(np.Status)),
@@ -1938,7 +1938,7 @@ func (nvch *NcpVpcClusterHandler) resolveNodePoolParams(ng irs.NodeGroupInfo) (n
 		return nodePoolParams{}, fmt.Errorf("vm spec name is required")
 	}
 
-	storageSize, err := parseStorageSize(ng.RootDiskSize)
+	storageSize, err := parseStorageSize(ng.RootDiskSizeGiB)
 	if err != nil {
 		return nodePoolParams{}, err
 	}
@@ -2001,7 +2001,7 @@ func findNodeSpec(options vnks.OptionsResForServerProduct, specCode, zone string
 		specCode, zone, strings.Join(available, ", "))
 }
 
-// parseStorageSize converts a node group's RootDiskSize into the NKS KVM storageSize in GB.
+// parseStorageSize converts a node group's RootDiskSizeGiB into the NKS KVM storageSize in GiB.
 // An empty, "0", or "default" value selects the NKS default. Anything else must be an integer
 // within the NKS bounds; it is rejected rather than replaced so the caller never gets a disk
 // of a different size than requested.
@@ -2012,10 +2012,10 @@ func parseStorageSize(rootDiskSize string) (int32, error) {
 	}
 	size, err := strconv.ParseInt(value, 10, 32)
 	if err != nil {
-		return 0, fmt.Errorf("invalid RootDiskSize %q: must be an integer in GB", rootDiskSize)
+		return 0, fmt.Errorf("invalid RootDiskSize %q: must be an integer in GiB", rootDiskSize)
 	}
 	if size < nodeStorageSizeMinGB || size > nodeStorageSizeMaxGB {
-		return 0, fmt.Errorf("RootDiskSize %dGB is out of range: NKS KVM node disks must be %d-%dGB",
+		return 0, fmt.Errorf("RootDiskSize %dGiB is out of range: NKS KVM node disks must be %d-%dGiB",
 			size, nodeStorageSizeMinGB, nodeStorageSizeMaxGB)
 	}
 	return int32(size), nil

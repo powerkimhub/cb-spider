@@ -109,7 +109,7 @@ func handleCluster() {
 				// ImageIID     IID
 				// VMSpecName   string
 				// RootDiskType string // "SSD(gp2)", "Premium SSD", ...
-				// RootDiskSize string // "", "default", "50", "1000" (GB)
+				// RootDiskSizeGiB string // "", "default", "50", "1000" (GiB)
 				// KeyPairIID   IID
 			},
 		}
@@ -122,7 +122,7 @@ func handleCluster() {
 			// ImageIID     IID
 			// VMSpecName   string
 			// RootDiskType string // "SSD(gp2)", "Premium SSD", ...
-			// RootDiskSize string // "", "default", "50", "1000" (GB)
+			// RootDiskSizeGiB string // "", "default", "50", "1000" (GiB)
 			// KeyPairIID   IID
 		}
 

@@ -1076,11 +1076,11 @@ func handleCluster() {
 		MaxNodeSize: 2,
 
 		// VM config.
-		ImageIID:     irs.IID{SystemId: "ami-056a29f2eddc40520"}, // Amazon Linux 2 (AL2_x86_64) - https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html
-		VMSpecName:   "t3.medium",
-		RootDiskType: "SSD(gp2)", // "SSD(gp2)", "Premium SSD", ...
-		RootDiskSize: "20",       // "", "default", "50", "1000" (GB)
-		KeyPairIID:   irs.IID{SystemId: "aws-ap-northeast-2-ap-northeast-2a-keypair-be3-test-cvejdsqhucphg4rlj3gg"},
+		ImageIID:        irs.IID{SystemId: "ami-056a29f2eddc40520"}, // Amazon Linux 2 (AL2_x86_64) - https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html
+		VMSpecName:      "t3.medium",
+		RootDiskType:    "SSD(gp2)", // "SSD(gp2)", "Premium SSD", ...
+		RootDiskSizeGiB: "20",       // "", "default", "50", "1000" (GiB)
+		KeyPairIID:      irs.IID{SystemId: "aws-ap-northeast-2-ap-northeast-2a-keypair-be3-test-cvejdsqhucphg4rlj3gg"},
 
 		// Scaling config.
 		OnAutoScaling:   true, // default: true

@@ -274,7 +274,7 @@ step0() {
     local subnets ng
     subnets=$(echo "${SUBNET_JSON}" | jq -c '[.[].Name]')
     ng="{\"Name\":\"${NODEGROUP_NAME}\",\"ImageName\":\"${NODE_IMAGE}\",\"VMSpecName\":\"${NODE_VM_SPEC}\",
-         \"RootDiskType\":\"${NODE_ROOT_DISK_TYPE}\",\"RootDiskSize\":\"${NODE_ROOT_DISK_SIZE}\",
+         \"RootDiskType\":\"${NODE_ROOT_DISK_TYPE}\",\"RootDiskSizeGiB\":\"${NODE_ROOT_DISK_SIZE}\",
          \"KeyPairName\":\"${KEYPAIR_NAME}\",\"OnAutoScaling\":\"false\",
          \"DesiredNodeSize\":\"${NODE_SIZE}\",\"MinNodeSize\":\"${NODE_SIZE}\",\"MaxNodeSize\":\"${NODE_SIZE}\"}"
 

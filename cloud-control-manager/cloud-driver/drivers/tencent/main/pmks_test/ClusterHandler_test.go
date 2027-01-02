@@ -185,7 +185,7 @@ func TestAddNodeGroup(t *testing.T) {
 		// ImageIID:        irs.IID{NameId: "", SystemId: "img-pi0ii46r"}, // image ID to use, img-pi0ii46r: ubuntu18.04
 		VMSpecName:      "S3.MEDIUM2",
 		RootDiskType:    "CLOUD_PREMIUM",
-		RootDiskSize:    "50",
+		RootDiskSizeGiB: "50",
 		KeyPairIID:      irs.IID{NameId: "", SystemId: "skey-4l982cjb"}, // KeyPair ID
 		OnAutoScaling:   true,
 		DesiredNodeSize: 2,
@@ -216,7 +216,7 @@ func TestAddNodeGroup2(t *testing.T) {
 		ImageIID:        irs.IID{SystemId: "tlinux3.1x86_64"},
 		VMSpecName:      "S3.MEDIUM2",
 		RootDiskType:    "CLOUD_BSSD",
-		RootDiskSize:    "50",
+		RootDiskSizeGiB: "50",
 		KeyPairIID:      irs.IID{NameId: "", SystemId: "skey-4l982cjb"}, // KeyPair ID
 		OnAutoScaling:   true,
 		DesiredNodeSize: 2,
@@ -253,7 +253,7 @@ func TestAddNodeGroup3(t *testing.T) {
 		ImageIID:        irs.IID{SystemId: "tlinux3.1x86_64"},
 		VMSpecName:      "S3.MEDIUM8",
 		RootDiskType:    "CLOUD_BSSD",
-		RootDiskSize:    "50",
+		RootDiskSizeGiB: "50",
 		KeyPairIID:      irs.IID{NameId: "", SystemId: "skey-4l982cjb"}, // KeyPair ID
 		OnAutoScaling:   true,
 		DesiredNodeSize: 2,

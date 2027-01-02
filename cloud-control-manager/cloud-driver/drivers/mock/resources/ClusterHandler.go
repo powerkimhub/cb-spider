@@ -137,7 +137,7 @@ func CloneNodeGroupInfo(srcInfo irs.NodeGroupInfo) irs.NodeGroupInfo {
 			ImageIID     IID
 			VMSpecName   string
 			RootDiskType string // "SSD(gp2)", "Premium SSD", ...
-			RootDiskSize string // "", "default", "50", "1000" (GB)
+			RootDiskSizeGiB string // "", "default", "50", "1000" (GiB)
 			KeyPairIID   IID
 			OnAutoScaling   bool
 			DesiredNodeSize int
@@ -155,7 +155,7 @@ func CloneNodeGroupInfo(srcInfo irs.NodeGroupInfo) irs.NodeGroupInfo {
 		ImageIID:        irs.IID{srcInfo.ImageIID.NameId, srcInfo.ImageIID.SystemId},
 		VMSpecName:      srcInfo.VMSpecName,
 		RootDiskType:    srcInfo.RootDiskType,
-		RootDiskSize:    srcInfo.RootDiskSize,
+		RootDiskSizeGiB: srcInfo.RootDiskSizeGiB,
 		KeyPairIID:      irs.IID{srcInfo.KeyPairIID.NameId, srcInfo.KeyPairIID.SystemId},
 		OnAutoScaling:   srcInfo.OnAutoScaling,
 		DesiredNodeSize: srcInfo.DesiredNodeSize,

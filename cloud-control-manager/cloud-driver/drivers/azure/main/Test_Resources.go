@@ -1553,7 +1553,7 @@ func testClusterHandler(config Config) {
 			{
 				IId:             irs.IID{NameId: "nodegroup0"},
 				VMSpecName:      "Standard_B2s",
-				RootDiskSize:    "default",
+				RootDiskSizeGiB: "default",
 				KeyPairIID:      irs.IID{NameId: "mcb-test-key"},
 				DesiredNodeSize: 1,
 				MaxNodeSize:     2,
@@ -1563,7 +1563,7 @@ func testClusterHandler(config Config) {
 			//{
 			//	IId:             irs.IID{NameId: "nodegroup1"},
 			//	VMSpecName:      "Standard_B2s",
-			//	RootDiskSize:    "default",
+			//	RootDiskSizeGiB: "default",
 			//	KeyPairIID:      irs.IID{NameId: "azure0916"},
 			//	DesiredNodeSize: 1,
 			//	MaxNodeSize:     3,
@@ -1576,7 +1576,7 @@ func testClusterHandler(config Config) {
 	addNodeGroup := irs.NodeGroupInfo{
 		IId:             irs.IID{NameId: "nodegroup3"},
 		VMSpecName:      "Standard_B2s",
-		RootDiskSize:    "default",
+		RootDiskSizeGiB: "default",
 		KeyPairIID:      irs.IID{NameId: "mcb-test-key"},
 		DesiredNodeSize: 3,
 		MaxNodeSize:     5,
