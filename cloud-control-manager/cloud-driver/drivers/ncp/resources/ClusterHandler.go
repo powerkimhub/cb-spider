@@ -1256,7 +1256,7 @@ func (nvch *NcpVpcClusterHandler) AddNodeGroup(clusterIID irs.IID, nodeGroupReqI
 		ServerSpecCode: ncloud.String(params.serverSpecCode),
 		StorageSize:    ncloud.Int32(params.storageSize),
 	}
-	cblogger.Debugf("Resolved NKS node pool for VMSpec %s: SoftwareCode=%s, StorageSize=%dGB",
+	cblogger.Debugf("Resolved NKS node pool for VMSpec %s: SoftwareCode=%s, StorageSize=%dGiB",
 		params.serverSpecCode, params.softwareCode, params.storageSize)
 
 	// Override SoftwareCode if explicitly provided in KeyValueList

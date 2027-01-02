@@ -276,7 +276,6 @@ func (myImageHandler *KTVpcMyImageHandler) mappingMyImageInfo(myImage images.Ima
 
 	keyValueList := []irs.KeyValue{
 		{Key: "Zone", Value: myImageHandler.RegionInfo.Zone},
-		{Key: "ImageSize(GB)", Value: strconv.FormatInt(myImage.SizeBytes/(1024*1024*1024), 10)},
 	}
 	myImageInfo.KeyValueList = append(myImageInfo.KeyValueList, keyValueList...)
 	return myImageInfo, nil

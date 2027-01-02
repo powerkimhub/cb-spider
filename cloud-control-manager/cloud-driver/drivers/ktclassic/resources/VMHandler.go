@@ -626,7 +626,7 @@ func (vmHandler *KtCloudVMHandler) mappingVMInfo(KtCloudInstance *ktsdk.Virtualm
 		KeyValueList: []irs.KeyValue{
 			{Key: "CpuCount", Value: strconv.FormatFloat(float64(KtCloudInstance.CpuNumber), 'f', 0, 64)},
 			{Key: "CpuSpeed", Value: strconv.FormatFloat(float64(KtCloudInstance.CpuSpeed), 'f', 0, 64)},
-			{Key: "MemorySize(GB)", Value: strconv.FormatFloat(float64(KtCloudInstance.Memory)/(1024), 'f', 0, 64)},
+			{Key: "Memory", Value: strconv.FormatFloat(KtCloudInstance.Memory, 'f', -1, 64)},
 			{Key: "KTCloudVMSpecInfo", Value: KtCloudInstance.ServiceOfferingName},
 			{Key: "VMStatus", Value: vmStatus},
 			{Key: "VMNetworkID", Value: ktFirstNicNetworkID(KtCloudInstance.Nic)},

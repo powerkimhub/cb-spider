@@ -276,7 +276,7 @@ func (myImageHandler *KtCloudMyImageHandler) mappingMyImageInfo(myImage *ktsdk.T
 
 	keyValueList := []irs.KeyValue{
 		{Key: "OSType", Value: myImage.OSTypeName},
-		{Key: "DiskSize(GB)", Value: strconv.Itoa(myImage.Size / (1024 * 1024 * 1024))},
+		{Key: "Size", Value: strconv.Itoa(myImage.Size)},
 		{Key: "Region", Value: myImageHandler.RegionInfo.Region},
 	}
 	myImageInfo.KeyValueList = keyValueList
