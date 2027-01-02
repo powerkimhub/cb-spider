@@ -29,7 +29,7 @@ type IbmDiskHandler struct {
 func (diskHandler *IbmDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.DiskInfo, error) {
 	hiscallInfo := GetCallLogScheme(diskHandler.Region, call.DISK, diskReqInfo.IId.NameId, "CreateDisk()")
 	start := call.Start()
-	intCapacity, capacityAtoiErr := strconv.Atoi(diskReqInfo.DiskSize)
+	intCapacity, capacityAtoiErr := strconv.Atoi(diskReqInfo.DiskSizeGiB)
 	var ptrCapacity *int64
 	if capacityAtoiErr == nil {
 		ptrCapacity = core.Int64Ptr(int64(intCapacity))
@@ -523,7 +523,7 @@ func (diskHandler *IbmDiskHandler) ToIRSDisk(disk *vpcv1.Volume) *irs.DiskInfo {
 			},
 			Zone:         *disk.Zone.Name,
 			DiskType:     *disk.Profile.Name,
-			DiskSize:     strCapacity,
+			DiskSizeGiB:  strCapacity,
 			Status:       diskStatus,
 			OwnerVM:      ownerVmIID,
 			CreatedTime:  time.Time(*disk.CreatedAt).Local(),

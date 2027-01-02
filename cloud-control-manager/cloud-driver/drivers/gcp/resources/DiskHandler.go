@@ -62,8 +62,8 @@ func (DiskHandler *GCPDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.Dis
 		diskReqInfo.DiskType = DefaultDiskType
 	}
 
-	if diskReqInfo.DiskSize != "" && diskReqInfo.DiskSize != "default" {
-		diskSize, err := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64)
+	if diskReqInfo.DiskSizeGiB != "" && diskReqInfo.DiskSizeGiB != "default" {
+		diskSize, err := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64)
 		if err != nil {
 			cblogger.Error(err)
 			return irs.DiskInfo{}, err
@@ -383,7 +383,7 @@ func (DiskHandler *GCPDiskHandler) DetachDisk(diskIID irs.IID, ownerVM irs.IID) 
 }
 
 func validateDiskSize(diskInfo irs.DiskInfo) error {
-	if _, err := strconv.ParseInt(diskInfo.DiskSize, 10, 64); err != nil {
+	if _, err := strconv.ParseInt(diskInfo.DiskSizeGiB, 10, 64); err != nil {
 		cblogger.Error(err)
 		return err
 	}
@@ -391,7 +391,7 @@ func validateDiskSize(diskInfo irs.DiskInfo) error {
 }
 
 func validateChangeDiskSize(diskInfo irs.DiskInfo, newSize string) error {
-	diskSize, err := strconv.ParseInt(diskInfo.DiskSize, 10, 64)
+	diskSize, err := strconv.ParseInt(diskInfo.DiskSizeGiB, 10, 64)
 	if err != nil {
 		cblogger.Error(err)
 		return err
@@ -402,7 +402,7 @@ func validateChangeDiskSize(diskInfo irs.DiskInfo, newSize string) error {
 		return err
 	}
 	if diskSize >= newDiskSize {
-		return errors.New("Target Disk Size: " + newSize + " must be larger than existing Disk Size " + diskInfo.DiskSize)
+		return errors.New("Target Disk Size: " + newSize + " must be larger than existing Disk Size " + diskInfo.DiskSizeGiB)
 	}
 	return nil
 }
@@ -432,7 +432,7 @@ func convertDiskInfo(diskResp *compute.Disk) (irs.DiskInfo, error) {
 	diskInfo := irs.DiskInfo{}
 
 	diskInfo.IId = irs.IID{NameId: diskResp.Name, SystemId: diskResp.Name}
-	diskInfo.DiskSize = strconv.FormatInt(diskResp.SizeGb, 10)
+	diskInfo.DiskSizeGiB = strconv.FormatInt(diskResp.SizeGb, 10)
 	diskInfo.CreatedTime, _ = time.Parse(time.RFC3339, diskResp.CreationTimestamp)
 	index := strings.Index(diskResp.Zone, "zones/")
 	if index != -1 {

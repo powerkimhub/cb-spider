@@ -16640,6 +16640,8 @@ const docTemplate = `{
             "required": [
                 "CreatedTime",
                 "DiskSize",
+                "DiskSizeGB",
+                "DiskSizeGiB",
                 "DiskType",
                 "IId",
                 "Status",
@@ -16651,7 +16653,17 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "DiskSize": {
-                    "description": "\"default\", \"50\", \"1000\" (unit is GB)",
+                    "description": "Legacy alias of DiskSizeGiB (same GiB value), kept for backward compatibility",
+                    "type": "string",
+                    "example": "100"
+                },
+                "DiskSizeGB": {
+                    "description": "The same size in decimal GB (10^9 bytes), derived by the Spider server from DiskSizeGiB in responses",
+                    "type": "string",
+                    "example": "107"
+                },
+                "DiskSizeGiB": {
+                    "description": "Disk size in GiB (2^30 bytes), the unit of the CSP disk APIs; the primary field. Request: \"\", \"default\", \"50\", ...; response: set by the driver",
                     "type": "string",
                     "example": "100"
                 },
@@ -19210,7 +19222,7 @@ const docTemplate = `{
                     }
                 },
                 "DiskSize": {
-                    "description": "Supported additional disk sizes (in GB).",
+                    "description": "Supported additional disk sizes (in GiB).",
                     "type": "array",
                     "items": {
                         "type": "string"
@@ -20286,13 +20298,17 @@ const docTemplate = `{
                 "ReqInfo": {
                     "type": "object",
                     "required": [
-                        "DiskSize",
                         "DiskType",
                         "Name"
                     ],
                     "properties": {
                         "DiskSize": {
-                            "description": "100 or default, if not specified, default is used (unit is GB)",
+                            "description": "Legacy alias of DiskSizeGiB (same GiB value); if both are set, they must be equal",
+                            "type": "string",
+                            "example": "100"
+                        },
+                        "DiskSizeGiB": {
+                            "description": "Disk size in GiB: 100 or default; if not specified, default is used",
                             "type": "string",
                             "example": "100"
                         },
@@ -20408,11 +20424,14 @@ const docTemplate = `{
                 },
                 "ReqInfo": {
                     "type": "object",
-                    "required": [
-                        "Size"
-                    ],
                     "properties": {
                         "Size": {
+                            "description": "Legacy alias of SizeGiB (same GiB value); if both are set, they must be equal",
+                            "type": "string",
+                            "example": "150"
+                        },
+                        "SizeGiB": {
+                            "description": "New disk size in GiB",
                             "type": "string",
                             "example": "150"
                         }

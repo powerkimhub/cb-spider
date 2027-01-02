@@ -1147,10 +1147,10 @@ func testDiskHandler(config Config) {
 		IId: irs.IID{
 			NameId: config.Azure.Resources.Disk.IID.NameId,
 		},
-		Zone:     config.Azure.Zone,
-		TagList:  []irs.KeyValue{{Key: "Environment", Value: "Production"}, {Key: "Environment2", Value: "Production2"}},
-		DiskSize: config.Azure.Resources.Disk.DiskSize,
-		DiskType: config.Azure.Resources.Disk.DiskType,
+		Zone:        config.Azure.Zone,
+		TagList:     []irs.KeyValue{{Key: "Environment", Value: "Production"}, {Key: "Environment2", Value: "Production2"}},
+		DiskSizeGiB: config.Azure.Resources.Disk.DiskSize,
+		DiskType:    config.Azure.Resources.Disk.DiskType,
 	}
 	delDiskIId := irs.IID{
 		NameId: config.Azure.Resources.Disk.IID.NameId,

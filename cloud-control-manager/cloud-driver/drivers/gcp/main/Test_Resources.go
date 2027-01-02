@@ -1158,10 +1158,10 @@ func testDiskHandler() {
 	handler := ResourceHandler.(irs.DiskHandler)
 
 	diskReqInfo := irs.DiskInfo{
-		IId:      irs.IID{NameId: diskId, SystemId: diskId},
-		DiskType: "",
-		DiskSize: "20",
-		TagList:  tagList,
+		IId:         irs.IID{NameId: diskId, SystemId: diskId},
+		DiskType:    "",
+		DiskSizeGiB: "20",
+		TagList:     tagList,
 	}
 
 	for {

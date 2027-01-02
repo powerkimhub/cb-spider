@@ -156,3 +156,11 @@ func TestTranslateNodeGroupRootDiskSizeGiB(t *testing.T) {
 		}
 	}
 }
+
+func TestCreateDiskSizeMismatch(t *testing.T) {
+	req := cres.DiskInfo{IId: cres.IID{NameId: "disk-01"}, DiskSizeGiB: "100", DiskSize: "200"}
+	_, err := CreateDisk("any-connection", DISK, req, "ON")
+	if !errors.Is(err, ErrInvalidDiskRequest) {
+		t.Errorf("err = %v, want ErrInvalidDiskRequest", err)
+	}
+}

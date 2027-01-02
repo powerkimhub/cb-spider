@@ -52,8 +52,8 @@ func (diskHandler *AzureDiskHandler) CreateDisk(DiskReqInfo irs.DiskInfo) (diskI
 		CreateOption: (*armcompute.DiskCreateOption)(toStrPtr(string(armcompute.DiskCreateOptionEmpty))),
 	}
 
-	diskSizeInt, err := strconv.Atoi(DiskReqInfo.DiskSize)
-	if DiskReqInfo.DiskSize == "" || strings.ToLower(DiskReqInfo.DiskSize) == "default" {
+	diskSizeInt, err := strconv.Atoi(DiskReqInfo.DiskSizeGiB)
+	if DiskReqInfo.DiskSizeGiB == "" || strings.ToLower(DiskReqInfo.DiskSizeGiB) == "default" {
 		diskSizeInt = 1024 // Azure console Init Value
 		err = nil
 	}
@@ -448,7 +448,7 @@ func setterDiskInfo(disk *armcompute.Disk) (*irs.DiskInfo, error) {
 	}
 	if disk.Properties != nil {
 		if disk.Properties.DiskSizeGB != nil {
-			diskStatus.DiskSize = strconv.Itoa(int(*disk.Properties.DiskSizeGB))
+			diskStatus.DiskSizeGiB = strconv.Itoa(int(*disk.Properties.DiskSizeGB))
 		}
 		//https://docs.microsoft.com/en-us/dotnet/api/microsoft.azure.management.compute.models.galleryprovisioningstate?view=azure-dotnet
 		if disk.Properties.ProvisioningState != nil {

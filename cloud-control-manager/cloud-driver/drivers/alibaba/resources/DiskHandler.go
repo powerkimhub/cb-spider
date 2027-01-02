@@ -76,7 +76,7 @@ func (diskHandler *AlibabaDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs
 	request.ZoneId = zoneId
 	request.DiskName = diskReqInfo.IId.NameId
 	request.DiskCategory = diskReqInfo.DiskType
-	request.Size = requests.Integer(diskReqInfo.DiskSize)
+	request.Size = requests.Integer(diskReqInfo.DiskSizeGiB)
 
 	request.Tag = &[]ecs.CreateDiskTag{ // Default Hidden Tags Info
 		{
@@ -450,24 +450,24 @@ func validateCreateDisk(diskReqInfo *irs.DiskInfo, availableDiskTypesInThisZone 
 			diskReqInfo.DiskType = availableDiskTypesInThisZone[0]
 		}
 	}
-	if diskReqInfo.DiskSize == "" || diskReqInfo.DiskSize == "default" {
-		diskReqInfo.DiskSize = "20"
+	if diskReqInfo.DiskSizeGiB == "" || diskReqInfo.DiskSizeGiB == "default" {
+		diskReqInfo.DiskSizeGiB = "20"
 		for _, diskSizeOfType := range cloudOSMetaInfo.RootDiskSize {
 			diskSizeArr := strings.Split(diskSizeOfType, "|")
 			if strings.EqualFold(diskReqInfo.DiskType, diskSizeArr[0]) {
-				diskReqInfo.DiskSize = diskSizeArr[1]
+				diskReqInfo.DiskSizeGiB = diskSizeArr[1]
 				break
 			}
 		}
 	}
-	if _, err := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64); err != nil {
+	if _, err := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64); err != nil {
 		return err
 	}
 	return nil
 }
 
 func validateModifyDisk(diskReqInfo irs.DiskInfo, diskSize string) error {
-	orgDiskSize, err := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64)
+	orgDiskSize, err := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64)
 	if err != nil {
 		return err
 	}
@@ -476,7 +476,7 @@ func validateModifyDisk(diskReqInfo irs.DiskInfo, diskSize string) error {
 		return err
 	}
 	if orgDiskSize >= targetDiskSize {
-		return errors.New("Target DiskSize : " + diskSize + " must be greater than Original DiskSize " + diskReqInfo.DiskSize)
+		return errors.New("Target DiskSize : " + diskSize + " must be greater than Original DiskSize " + diskReqInfo.DiskSizeGiB)
 	}
 	return nil
 }
@@ -490,7 +490,7 @@ func ExtractDiskDescribeInfo(aliDisk *ecs.Disk) (irs.DiskInfo, error) {
 		IId: irs.IID{NameId: aliDisk.DiskName, SystemId: aliDisk.DiskId},
 	}
 
-	diskInfo.DiskSize = strconv.Itoa(aliDisk.Size)
+	diskInfo.DiskSizeGiB = strconv.Itoa(aliDisk.Size)
 	diskInfo.DiskType = aliDisk.Category
 	diskInfo.Zone = aliDisk.ZoneId
 	diskInfo.CreatedTime, _ = time.Parse(

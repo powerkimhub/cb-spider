@@ -43,9 +43,15 @@ func TestResourceLifecycleOnMock(t *testing.T) {
 		t.Fatalf("KeyPair List: %v %d", err, len(kps))
 	}
 
-	disk, err := cli.Disk().Create(ctx, spiderlib.DiskInfo{IId: spiderlib.IID{NameId: "disk"}, DiskType: "default", DiskSize: "100"})
+	disk, err := cli.Disk().Create(ctx, spiderlib.DiskInfo{IId: spiderlib.IID{NameId: "disk"}, DiskType: "default", DiskSizeGiB: "100"})
 	if err != nil {
 		t.Fatal(err)
+	}
+	if disk.DiskSizeGiB != "100" || disk.DiskSizeGB != "107" || disk.DiskSize != "100" {
+		t.Fatalf("Disk size: GiB %q, GB %q, legacy %q; want 100, 107, 100", disk.DiskSizeGiB, disk.DiskSizeGB, disk.DiskSize)
+	}
+	if _, err := cli.Disk().Create(ctx, spiderlib.DiskInfo{IId: spiderlib.IID{NameId: "disk-bad"}, DiskSizeGiB: "100", DiskSize: "200"}); err == nil {
+		t.Fatal("Disk Create with different DiskSizeGiB and DiskSize: expected an error")
 	}
 	if ok, err := cli.Disk().ChangeSize(ctx, disk.IId, "200"); err != nil || !ok {
 		t.Fatalf("ChangeSize: %v", err)

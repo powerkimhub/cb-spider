@@ -57,7 +57,7 @@ func (DiskHandler *AwsDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.Dis
 		return irs.DiskInfo{}, err
 	}
 
-	volumeSize, _ := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64)
+	volumeSize, _ := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64)
 	volumeType := diskReqInfo.DiskType
 
 	// Convert TagList to TagSpecifications
@@ -446,26 +446,26 @@ func validateCreateDisk(diskReqInfo *irs.DiskInfo) error {
 			diskReqInfo.DiskType = cloudOSMetaInfo.RootDiskType[0]
 		}
 	}
-	if diskReqInfo.DiskSize == "" || diskReqInfo.DiskSize == "default" {
-		diskReqInfo.DiskSize = "50"
+	if diskReqInfo.DiskSizeGiB == "" || diskReqInfo.DiskSizeGiB == "default" {
+		diskReqInfo.DiskSizeGiB = "50"
 		for _, diskSizeInfo := range cloudOSMetaInfo.DiskSize {
 			diskSizeArr := strings.Split(diskSizeInfo, "|")
 			if strings.EqualFold(diskReqInfo.DiskType, diskSizeArr[0]) {
 				if diskMinSize, err := strconv.ParseInt(diskSizeArr[1], 10, 64); err == nil && diskMinSize > 50 {
-					diskReqInfo.DiskSize = diskSizeArr[1]
+					diskReqInfo.DiskSizeGiB = diskSizeArr[1]
 				}
 				break
 			}
 		}
 	}
-	if _, err := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64); err != nil {
+	if _, err := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64); err != nil {
 		return err
 	}
 	return nil
 }
 
 func validateModifyDisk(diskReqInfo irs.DiskInfo, diskSize string) error {
-	orgVolumeSize, err := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64)
+	orgVolumeSize, err := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64)
 	if err != nil {
 		return err
 	}
@@ -474,7 +474,7 @@ func validateModifyDisk(diskReqInfo irs.DiskInfo, diskSize string) error {
 		return err
 	}
 	if orgVolumeSize >= targetVolumeSize {
-		return errors.New("Target DiskSize : " + diskSize + " must be greater than Original DiskSize " + diskReqInfo.DiskSize)
+		return errors.New("Target DiskSize : " + diskSize + " must be greater than Original DiskSize " + diskReqInfo.DiskSizeGiB)
 	}
 	return nil
 }
@@ -527,7 +527,7 @@ func (DiskHandler *AwsDiskHandler) convertVolumeInfoToDiskInfo(volumeInfo *ec2.V
 
 	diskInfo.IId = irs.IID{NameId: diskName, SystemId: *volumeInfo.VolumeId}
 	diskInfo.Zone = *volumeInfo.AvailabilityZone
-	diskInfo.DiskSize = strconv.Itoa(int(*volumeInfo.Size))
+	diskInfo.DiskSizeGiB = strconv.Itoa(int(*volumeInfo.Size))
 	diskInfo.DiskType = *volumeInfo.VolumeType
 
 	attachments := volumeInfo.Attachments

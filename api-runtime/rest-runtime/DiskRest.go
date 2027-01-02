@@ -9,6 +9,8 @@
 package restruntime
 
 import (
+	"errors"
+
 	cmrt "github.com/cloud-barista/cb-spider/api-runtime/common-runtime"
 	cres "github.com/cloud-barista/cb-spider/cloud-control-manager/cloud-driver/interfaces/resources"
 
@@ -107,11 +109,12 @@ type DiskCreateRequest struct {
 	ConnectionName  string `json:"ConnectionName" validate:"required" example:"aws-connection"`
 	IDTransformMode string `json:"IDTransformMode,omitempty" validate:"omitempty" example:"ON"` // ON: transform CSP ID, OFF: no-transform CSP ID
 	ReqInfo         struct {
-		Name     string          `json:"Name" validate:"required" example:"disk-01"`
-		Zone     string          `json:"Zone,omitempty" validate:"omitempty" example:"us-east-1b"` // target zone for the disk, if not specified, it will be created in the same zone as the Connection.
-		DiskType string          `json:"DiskType" validate:"required" example:"gp2"`               // gp2 or default, if not specified, default is used
-		DiskSize string          `json:"DiskSize" validate:"required" example:"100"`               // 100 or default, if not specified, default is used (unit is GB)
-		TagList  []cres.KeyValue `json:"TagList,omitempty" validate:"omitempty"`
+		Name        string          `json:"Name" validate:"required" example:"disk-01"`
+		Zone        string          `json:"Zone,omitempty" validate:"omitempty" example:"us-east-1b"` // target zone for the disk, if not specified, it will be created in the same zone as the Connection.
+		DiskType    string          `json:"DiskType" validate:"required" example:"gp2"`               // gp2 or default, if not specified, default is used
+		DiskSizeGiB string          `json:"DiskSizeGiB,omitempty" validate:"omitempty" example:"100"` // Disk size in GiB: 100 or default; if not specified, default is used
+		DiskSize    string          `json:"DiskSize,omitempty" validate:"omitempty" example:"100"`    // Legacy alias of DiskSizeGiB (same GiB value); if both are set, they must be equal
+		TagList     []cres.KeyValue `json:"TagList,omitempty" validate:"omitempty"`
 	} `json:"ReqInfo" validate:"required"`
 }
 
@@ -139,15 +142,19 @@ func CreateDisk(c echo.Context) error {
 
 	// Rest RegInfo => Driver ReqInfo
 	reqInfo := cres.DiskInfo{
-		IId:      cres.IID{req.ReqInfo.Name, req.ReqInfo.Name},
-		Zone:     req.ReqInfo.Zone,
-		DiskType: req.ReqInfo.DiskType,
-		DiskSize: req.ReqInfo.DiskSize,
-		TagList:  req.ReqInfo.TagList,
+		IId:         cres.IID{NameId: req.ReqInfo.Name, SystemId: req.ReqInfo.Name},
+		Zone:        req.ReqInfo.Zone,
+		DiskType:    req.ReqInfo.DiskType,
+		DiskSizeGiB: req.ReqInfo.DiskSizeGiB,
+		DiskSize:    req.ReqInfo.DiskSize,
+		TagList:     req.ReqInfo.TagList,
 	}
 
 	// Call common-runtime API
 	result, err := cmrt.CreateDisk(req.ConnectionName, DISK, reqInfo, req.IDTransformMode)
+	if errors.Is(err, cmrt.ErrInvalidDiskRequest) {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
 	if err != nil {
 		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
 	}
@@ -292,7 +299,8 @@ func GetDisk(c echo.Context) error {
 type DiskSizeIncreaseRequest struct {
 	ConnectionName string `json:"ConnectionName" validate:"required" example:"aws-connection"`
 	ReqInfo        struct {
-		Size string `json:"Size" validate:"required" example:"150"`
+		SizeGiB string `json:"SizeGiB,omitempty" validate:"omitempty" example:"150"` // New disk size in GiB
+		Size    string `json:"Size,omitempty" validate:"omitempty" example:"150"`    // Legacy alias of SizeGiB (same GiB value); if both are set, they must be equal
 	} `json:"ReqInfo" validate:"required"`
 }
 
@@ -324,8 +332,14 @@ func IncreaseDiskSize(c echo.Context) error {
 		req.ConnectionName = c.QueryParam("ConnectionName")
 	}
 
+	// SizeGiB is the primary field; Size is its legacy alias (same GiB value)
+	size, err := cres.ResolveDiskSizeGiB(req.ReqInfo.SizeGiB, req.ReqInfo.Size, "SizeGiB", "Size")
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+
 	// Call common-runtime API
-	result, err := cmrt.ChangeDiskSize(req.ConnectionName, c.Param("Name"), req.ReqInfo.Size)
+	result, err := cmrt.ChangeDiskSize(req.ConnectionName, c.Param("Name"), size)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
 	}

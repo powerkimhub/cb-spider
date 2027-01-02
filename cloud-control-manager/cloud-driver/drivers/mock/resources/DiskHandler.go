@@ -47,8 +47,8 @@ func (diskHandler *MockDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.Di
 	if diskReqInfo.DiskType == "default" || diskReqInfo.DiskType == "" {
 		diskReqInfo.DiskType = "SSD"
 	}
-	if diskReqInfo.DiskSize == "default" || diskReqInfo.DiskSize == "" {
-		diskReqInfo.DiskSize = "512"
+	if diskReqInfo.DiskSizeGiB == "default" || diskReqInfo.DiskSizeGiB == "" {
+		diskReqInfo.DiskSizeGiB = "512"
 	}
 
 	// (2) insert DiskInfo into global Map
@@ -76,7 +76,7 @@ func CloneDiskInfo(srcInfo irs.DiskInfo) irs.DiskInfo {
 			IId     IID     // {NameId, SystemId}
 
 			DiskType string  // "", "SSD(gp2)", "Premium SSD", ...
-			DiskSize string  // "", "default", "50", "1000"  # (GB)
+			DiskSizeGiB string  // "", "default", "50", "1000"  # (GiB)
 
 			Status          DiskStatus      // DiskCreating | DiskAvailable | DiskAttached | DiskDeleting | DiskError
 			OwnerVM         IID             // When the Status is DiskAttached
@@ -90,7 +90,7 @@ func CloneDiskInfo(srcInfo irs.DiskInfo) irs.DiskInfo {
 	clonedInfo := irs.DiskInfo{
 		IId:          irs.IID{srcInfo.IId.NameId, srcInfo.IId.SystemId},
 		DiskType:     srcInfo.DiskType,
-		DiskSize:     srcInfo.DiskSize,
+		DiskSizeGiB:  srcInfo.DiskSizeGiB,
 		Status:       srcInfo.Status,
 		OwnerVM:      irs.IID{srcInfo.OwnerVM.NameId, srcInfo.OwnerVM.SystemId},
 		CreatedTime:  srcInfo.CreatedTime,
@@ -152,7 +152,7 @@ func (diskHandler *MockDiskHandler) ChangeDiskSize(iid irs.IID, size string) (bo
 
 	for _, info := range infoList {
 		if (*info).IId.NameId == iid.NameId {
-			info.DiskSize = size
+			info.DiskSizeGiB = size
 			return true, nil
 		}
 	}

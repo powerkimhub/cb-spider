@@ -560,7 +560,7 @@
                 <th class="center-align disk-name-cell" style="text-align: center;">Name</th>
                 <th class="center-align zone-column">Zone</th>
                 <th class="center-align type-column">Type</th>
-                <th class="center-align size-upsize-column">Size (GB) | Upsize</th>
+                <th class="center-align size-upsize-column">Size (GiB) | Upsize</th>
                 <th class="center-align status-actions-column">Status | Actions</th>
                 <th class="center-align tags-column" style="text-align: center;">Tags</th>
                 <th class="center-align misc-column" style="text-align: center;">Misc</th>
@@ -576,14 +576,14 @@
                 <td class="center-align zone-column">{{$disk.Zone}}</td>
                 <td class="center-align type-column">{{$disk.DiskType}}</td>
                 <td class="center-align size-upsize-column">
-                    {{if $disk.DiskSize}}
-                        <input type="text" id="sizeInput-{{$disk.IId.NameId}}" value="{{$disk.DiskSize}}" placeholder="Size in GB" class="size-input">
+                    {{if $disk.DiskSizeGiB}}
+                        <input type="text" id="sizeInput-{{$disk.IId.NameId}}" value="{{$disk.DiskSizeGiB}}" placeholder="Size in GiB" class="size-input">
                         <span style="margin: 0 5px;">|</span>
-                        <button type="button" class="upsize-button" onclick="upsizeDisk('{{$disk.IId.NameId}}', document.getElementById('sizeInput-{{$disk.IId.NameId}}').value, '{{$disk.DiskSize}}')">Upsize</button>
+                        <button type="button" class="upsize-button" onclick="upsizeDisk('{{$disk.IId.NameId}}', document.getElementById('sizeInput-{{$disk.IId.NameId}}').value, '{{$disk.DiskSizeGiB}}')">Upsize</button>
                     {{end}}
                 </td>
                 <td id="diskcontrol-{{$disk.IId.NameId}}" class="center-align status-actions-column disk-control-buttons">
-                    {{if $disk.DiskSize}}
+                    {{if $disk.DiskSizeGiB}}
                         <div style="display: inline-flex; align-items: center; justify-content: center;">
                             <span style="margin-right: 4px;">{{$disk.Status}}</span> |
                     
@@ -609,7 +609,7 @@
                     {{end}}
                 </td>
                 <td class="center-align tags-column">
-                    {{if $disk.DiskSize}}
+                    {{if $disk.DiskSizeGiB}}
                         {{range $tag := $disk.TagList}}
                         <div class="tag-container" onclick="showTagOverlay(event, '{{$tag.Key}}: {{$tag.Value}}', 'DISK', '{{$disk.IId.NameId}}')">{{$tag.Key}}: {{$tag.Value}}</div>
                         {{end}}
@@ -657,7 +657,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="diskSize">Size (GB):</label>
+                    <label for="diskSize">Size (GiB):</label>
                     <select id="diskSize" name="diskSize" required>
                         <option value="default" selected>default</option>
                     </select>
@@ -762,7 +762,7 @@
                     Name: diskNameWithIndex,
                     Zone: diskZone,
                     DiskType: diskType,
-                    DiskSize: diskSize,
+                    DiskSizeGiB: diskSize,
                     TagList: tags
                 }
             };
@@ -845,7 +845,7 @@
         const data = {
             ConnectionName: connConfig,
             ReqInfo: {
-                Size: newSize
+                SizeGiB: newSize
             }
         };
 
@@ -859,7 +859,7 @@
         .then(response => response.json())
         .then(data => {
             if (data.Result === "true") {
-                alert(`Disk ${diskName} has been successfully upsized to ${newSize} GB.`);
+                alert(`Disk ${diskName} has been successfully upsized to ${newSize} GiB.`);
                 document.getElementById(`sizeInput-${diskName}`).value = newSize;
             } else {
                 showError(`Failed to upsize Disk: ${data.Message || JSON.stringify(data)}`, `Disk Name: ${diskName}`);
@@ -1081,7 +1081,7 @@
             customSizeInput.type = 'number';
             customSizeInput.id = 'customDiskSize';
             customSizeInput.name = 'customDiskSize';
-            customSizeInput.placeholder = 'Size in GB';
+            customSizeInput.placeholder = 'Size in GiB';
             customSizeInput.style.display = 'none';
             diskSizeSelect.parentNode.appendChild(customSizeInput);
 
@@ -1394,7 +1394,7 @@
                     Name: diskName,
                     Zone: zone,
                     DiskType: diskType,
-                    DiskSize: diskSize
+                    DiskSizeGiB: diskSize
                 }
             };
 

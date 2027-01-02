@@ -1309,8 +1309,8 @@ func testDiskHandler(config Config) {
 		IId: irs.IID{
 			NameId: configdisk.IID.NameId,
 		},
-		DiskSize: configdisk.DiskSize,
-		DiskType: configdisk.DiskType,
+		DiskSizeGiB: configdisk.DiskSize,
+		DiskType:    configdisk.DiskType,
 	}
 	diskIId := irs.IID{
 		NameId: configdisk.IID.NameId,

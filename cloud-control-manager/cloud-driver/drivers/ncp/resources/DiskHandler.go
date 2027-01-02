@@ -48,10 +48,10 @@ func (diskHandler *NcpVpcDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.
 	}
 	
 	// ### In case of KVM based VM and Bockstorage
-	// ### Bloack storage size : In case of KVM Block Storage : Min : 100, Max : 16380 GB(in 10 GB increments)
+	// ### Bloack storage size : In case of KVM Block Storage : Min : 100, Max : 16380 GiB(in 10 GiB increments)
 	// The API manual is incorrect.
 	reqDiskType := diskReqInfo.DiskType // Option : 'default', FB1, FB2, CB1, CB2 or the aliases 'HDD'(FB1) and 'SSD'(CB1)
-	reqDiskSizeGbStr := diskReqInfo.DiskSize
+	reqDiskSizeGbStr := diskReqInfo.DiskSizeGiB
 
 	reqDiskTypeKVM, err := ncpKvmVolumeType(reqDiskType, false)
 	if err != nil {
@@ -87,8 +87,8 @@ func (diskHandler *NcpVpcDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.
 	}
 
 	// Ref) https://api.ncloud-docs.com/docs/compute-vserver-storage-createblockstorageinstance
-    // KVM block storage must not have a serverInstanceNo because it is not supported to be assigned to a server at creation time.
-    // ### Bloack storage size : In case of KVM Block Storage : Min : 100, Max : 16380 GB(in 10 GB increments)
+	// KVM block storage must not have a serverInstanceNo because it is not supported to be assigned to a server at creation time.
+	// ### Bloack storage size : In case of KVM Block Storage : Min : 100, Max : 16380 GiB(in 10 GiB increments)
 	storageReq := vserver.CreateBlockStorageInstanceRequest{
 		RegionCode: 					ncloud.String(diskHandler.RegionInfo.Region),
 		ZoneCode: 						ncloud.String(reqZoneId), 				// *** Required for KVM block storage
@@ -232,7 +232,7 @@ func (diskHandler *NcpVpcDiskHandler) ChangeDiskSize(diskIID irs.IID, size strin
 
 	intSize, err := strconv.Atoi(size)
 	if err != nil || intSize < 1 {
-		newErr := fmt.Errorf("invalid disk size %q: it must be a positive number of GB", size)
+		newErr := fmt.Errorf("invalid disk size %q: it must be a positive number of GiB", size)
 		cblogger.Error(newErr.Error())
 		LoggingError(callLogInfo, newErr)
 		return false, newErr
@@ -290,7 +290,7 @@ func (diskHandler *NcpVpcDiskHandler) ChangeDiskSize(diskIID irs.IID, size strin
 		cblogger.Info("Succeeded in Changing the Block Storage Volume Size.")
 	}
 	if len(resized) > 0 && resized[0] != nil && resized[0].BlockStorageSize != nil {
-		cblogger.Infof("Changed size: [%d](GB)", *resized[0].BlockStorageSize/(1024*1024*1024))
+		cblogger.Infof("Changed size: [%d](GiB)", *resized[0].BlockStorageSize/(1024*1024*1024))
 	}
 
 	// NCP rejects the next change of the disk ("The previous attempt is still in progress") until
@@ -752,12 +752,12 @@ func (diskHandler *NcpVpcDiskHandler) mappingDiskInfo(storage vserver.BlockStora
 			NameId: 	ncloud.StringValue(storage.BlockStorageName),
 			SystemId: 	ncloud.StringValue(storage.BlockStorageInstanceNo),
 		},
-		Zone:		 	ncloud.StringValue(storage.ZoneCode),
-		DiskSize:    	strconv.FormatInt((*storage.BlockStorageSize)/(1024*1024*1024), 10),
-		Status:		 	convertDiskStatus(ncloud.StringValue(storage.BlockStorageInstanceStatusName)), // Not BlockStorageInstanceStatus.Code
-		CreatedTime: 	convertedTime,
-		DiskType: 	 	diskType,
-		KeyValueList:   irs.StructToKeyValueList(storage),
+		Zone:         ncloud.StringValue(storage.ZoneCode),
+		DiskSizeGiB:  strconv.FormatInt((*storage.BlockStorageSize)/(1024*1024*1024), 10),
+		Status:       convertDiskStatus(ncloud.StringValue(storage.BlockStorageInstanceStatusName)), // Not BlockStorageInstanceStatus.Code
+		CreatedTime:  convertedTime,
+		DiskType:     diskType,
+		KeyValueList: irs.StructToKeyValueList(storage),
 	}
 
 	// While the size changes ('changingSpec'), the disk keeps its previous status and owner VM.

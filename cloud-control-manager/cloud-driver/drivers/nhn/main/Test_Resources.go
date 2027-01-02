@@ -1146,9 +1146,9 @@ func testDiskHandler(config Config) {
 		IId: irs.IID{
 			NameId: config.NhnCloud.Resources.Disk.IID.NameId,
 		},
-		Zone:     config.NhnCloud.Zone,
-		DiskSize: config.NhnCloud.Resources.Disk.DiskSize,
-		DiskType: config.NhnCloud.Resources.Disk.DiskType,
+		Zone:        config.NhnCloud.Zone,
+		DiskSizeGiB: config.NhnCloud.Resources.Disk.DiskSize,
+		DiskType:    config.NhnCloud.Resources.Disk.DiskType,
 	}
 	delDiskIId := irs.IID{
 		NameId: config.NhnCloud.Resources.Disk.IID.NameId,

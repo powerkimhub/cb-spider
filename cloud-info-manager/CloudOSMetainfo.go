@@ -22,7 +22,7 @@ type CloudOSMetaInfo struct {
 	RootDiskType         []string `json:"RootDiskType" validate:"required"`         // Supported root disk types (e.g., gp2, standard).
 	RootDiskSize         []string `json:"RootDiskSize" validate:"required"`         // Supported root disk sizes (in GiB).
 	DiskType             []string `json:"DiskType" validate:"required"`             // Supported additional disk types.
-	DiskSize             []string `json:"DiskSize" validate:"required"`             // Supported additional disk sizes (in GB).
+	DiskSize             []string `json:"DiskSize" validate:"required"`             // Supported additional disk sizes (in GiB).
 	IdMaxLength          []string `json:"IdMaxLength" validate:"required"`          // Maximum allowed length for IDs in the cloud provider.
 	DefaultRegionToQuery []string `json:"DefaultRegionToQuery" validate:"required"` // Default region to use if none is specified for a query.
 }

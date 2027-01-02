@@ -684,8 +684,8 @@ func buildTopologyData(connConfig string) ([]TopoNode, []TopoEdge, error) {
 		if d == nil {
 			d = diskIdx[iid.SystemId]
 		}
-		if d != nil && d.DiskSize != "" {
-			desc += " (" + d.DiskSize + "GB)"
+		if d != nil && d.DiskSizeGiB != "" {
+			desc += " (" + d.DiskSizeGiB + "GiB)"
 		}
 		vmDisks[vmID] = append(vmDisks[vmID], desc)
 	}
