@@ -36,8 +36,14 @@ type DiskInfo struct {
 
 	DiskType    string `json:"DiskType" validate:"required" example:"gp2"`    // "gp2", "Premium SSD", ...
 	DiskSizeGiB string `json:"DiskSizeGiB" validate:"required" example:"100"` // Disk size in GiB (2^30 bytes), the unit of the CSP disk APIs; the primary field. Request: "", "default", "50", ...; response: set by the driver
-	DiskSizeGB  string `json:"DiskSizeGB" validate:"required" example:"107"`  // The same size in decimal GB (10^9 bytes), derived by the Spider server from DiskSizeGiB in responses
-	DiskSize    string `json:"DiskSize" validate:"required" example:"100"`    // Legacy alias of DiskSizeGiB (same GiB value), kept for backward compatibility
+	// The same size in decimal GB (10^9 bytes), derived by the Spider server from DiskSizeGiB in responses.
+	//
+	// Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
+	DiskSizeGB string `json:"DiskSizeGB" validate:"required" example:"107"`
+	// Legacy alias of DiskSizeGiB (same GiB value), kept for backward compatibility.
+	//
+	// Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
+	DiskSize string `json:"DiskSize" validate:"required" example:"100"`
 
 	Status  DiskStatus `json:"Status" validate:"required" example:"Available"`
 	OwnerVM IID        `json:"OwnerVM" validate:"omitempty"` // When the Status is DiskAttached

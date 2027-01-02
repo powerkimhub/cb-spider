@@ -16054,7 +16054,7 @@ const docTemplate = `{
                     "example": ""
                 },
                 "MemSizeGB": {
-                    "description": "Memory size per device available to the VM in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value.",
+                    "description": "Memory size per device available to the VM in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value.\n\nDeprecated: planned for removal in a future release; use MemSizeGiB instead.",
                     "type": "string",
                     "example": "43"
                 },
@@ -16074,7 +16074,7 @@ const docTemplate = `{
                     "example": "Tesla K80"
                 },
                 "TotalMemSizeGB": {
-                    "description": "Total memory size of all devices available to the VM in decimal GB (10^9 bytes),\nconverted by the Spider server from TotalMemSizeGiB. \"-1\" and \"0\" mean the same as in MemSizeGB.",
+                    "description": "Total memory size of all devices available to the VM in decimal GB (10^9 bytes),\nconverted by the Spider server from TotalMemSizeGiB. \"-1\" and \"0\" mean the same as in MemSizeGB.\n\nDeprecated: planned for removal in a future release; use TotalMemSizeGiB instead.",
                     "type": "string",
                     "example": "344"
                 },
@@ -16491,7 +16491,7 @@ const docTemplate = `{
                     "example": "us-east-1"
                 },
                 "StorageSizeRangeGB": {
-                    "description": "Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB",
+                    "description": "Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB.\n\nDeprecated: planned for removal in a future release; use StorageSizeRangeGiB instead.",
                     "allOf": [
                         {
                             "$ref": "#/definitions/spider.StorageSizeRange"
@@ -16653,12 +16653,12 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "DiskSize": {
-                    "description": "Legacy alias of DiskSizeGiB (same GiB value), kept for backward compatibility",
+                    "description": "Legacy alias of DiskSizeGiB (same GiB value), kept for backward compatibility.\n\nDeprecated: planned for removal in a future release; use DiskSizeGiB instead.",
                     "type": "string",
                     "example": "100"
                 },
                 "DiskSizeGB": {
-                    "description": "The same size in decimal GB (10^9 bytes), derived by the Spider server from DiskSizeGiB in responses",
+                    "description": "The same size in decimal GB (10^9 bytes), derived by the Spider server from DiskSizeGiB in responses.\n\nDeprecated: planned for removal in a future release; use DiskSizeGiB instead.",
                     "type": "string",
                     "example": "107"
                 },
@@ -16929,7 +16929,7 @@ const docTemplate = `{
                     "example": "2"
                 },
                 "MemSizeGB": {
-                    "description": "Memory size per GPU in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value.",
+                    "description": "Memory size per GPU in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value.\n\nDeprecated: planned for removal in a future release; use MemSizeGiB instead.",
                     "type": "string",
                     "example": "43"
                 },
@@ -16949,7 +16949,7 @@ const docTemplate = `{
                     "example": "Tesla K80"
                 },
                 "TotalMemSizeGB": {
-                    "description": "Total memory size of all GPUs in decimal GB (10^9 bytes), converted by the Spider server from TotalMemSizeGiB.\n\"-1\" and \"0\" mean the same as in MemSizeGB.",
+                    "description": "Total memory size of all GPUs in decimal GB (10^9 bytes), converted by the Spider server from TotalMemSizeGiB.\n\"-1\" and \"0\" mean the same as in MemSizeGB.\n\nDeprecated: planned for removal in a future release; use TotalMemSizeGiB instead.",
                     "type": "string",
                     "example": "344"
                 },
@@ -17105,7 +17105,7 @@ const docTemplate = `{
                     "example": "x86_64"
                 },
                 "OSDiskSizeGB": {
-                    "description": "Minimum root disk size of the image in decimal GB (10^9 bytes), converted by the Spider server from OSDiskSizeGiB.\nA VM cannot be created with a root disk smaller than this size.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value.",
+                    "description": "Minimum root disk size of the image in decimal GB (10^9 bytes), converted by the Spider server from OSDiskSizeGiB.\nA VM cannot be created with a root disk smaller than this size.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value.\n\nDeprecated: planned for removal in a future release; use OSDiskSizeGiB instead.",
                     "type": "string",
                     "example": "9"
                 },
@@ -17663,12 +17663,12 @@ const docTemplate = `{
                     "example": true
                 },
                 "RootDiskSize": {
-                    "description": "RootDiskSize: legacy alias of RootDiskSizeGiB with the same GiB value, kept for backward compatibility.",
+                    "description": "RootDiskSize: legacy alias of RootDiskSizeGiB with the same GiB value, kept for backward compatibility.\n\nDeprecated: planned for removal in a future release; use RootDiskSizeGiB instead.",
                     "type": "string",
                     "example": "50"
                 },
                 "RootDiskSizeGB": {
-                    "description": "RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB in responses.",
+                    "description": "RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB in responses.\n\nDeprecated: planned for removal in a future release; use RootDiskSizeGiB instead.",
                     "type": "string",
                     "example": "54"
                 },
@@ -18171,7 +18171,7 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "StorageSizeRangeGB": {
-                    "description": "Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB",
+                    "description": "Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB.\n\nDeprecated: planned for removal in a future release; use StorageSizeRangeGiB instead.",
                     "allOf": [
                         {
                             "$ref": "#/definitions/spider.StorageSizeRange"
@@ -18799,12 +18799,12 @@ const docTemplate = `{
                     "example": "/dev/sda1"
                 },
                 "RootDiskSize": {
-                    "description": "Legacy alias of RootDiskSizeGiB (same GiB value), kept for backward compatibility",
+                    "description": "Legacy alias of RootDiskSizeGiB (same GiB value), kept for backward compatibility.\n\nDeprecated: planned for removal in a future release; use RootDiskSizeGiB instead.",
                     "type": "string",
                     "example": "50"
                 },
                 "RootDiskSizeGB": {
-                    "description": "The same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB",
+                    "description": "The same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB.\n\nDeprecated: planned for removal in a future release; use RootDiskSizeGiB instead.",
                     "type": "string",
                     "example": "54"
                 },
@@ -18946,7 +18946,7 @@ const docTemplate = `{
                     }
                 },
                 "DiskSizeGB": {
-                    "description": "Total size of the local disks (instance storage, temporary disk, local root disk) bundled with the spec,\nin decimal GB (10^9 bytes), converted by the Spider server from DiskSizeGiB.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value (e.g. no local disk).",
+                    "description": "Total size of the local disks (instance storage, temporary disk, local root disk) bundled with the spec,\nin decimal GB (10^9 bytes), converted by the Spider server from DiskSizeGiB.\n\"-1\": the CSP does not provide the value, \"0\": the CSP provides the field but no value (e.g. no local disk).\n\nDeprecated: planned for removal in a future release; use DiskSizeGiB instead.",
                     "type": "string",
                     "example": "81"
                 },
@@ -19886,7 +19886,7 @@ const docTemplate = `{
                     "example": "true"
                 },
                 "RootDiskSize": {
-                    "description": "Legacy alias of RootDiskSizeGiB (same GiB value); if both are set, they must be equal.",
+                    "description": "Legacy alias of RootDiskSizeGiB (same GiB value); if both are set, they must be equal.\n\nDeprecated: planned for removal in a future release; use RootDiskSizeGiB instead.",
                     "type": "string"
                 },
                 "RootDiskSizeGiB": {
@@ -20303,7 +20303,7 @@ const docTemplate = `{
                     ],
                     "properties": {
                         "DiskSize": {
-                            "description": "Legacy alias of DiskSizeGiB (same GiB value); if both are set, they must be equal",
+                            "description": "Legacy alias of DiskSizeGiB (same GiB value); if both are set, they must be equal.\n\nDeprecated: planned for removal in a future release; use DiskSizeGiB instead.",
                             "type": "string",
                             "example": "100"
                         },
@@ -20426,7 +20426,7 @@ const docTemplate = `{
                     "type": "object",
                     "properties": {
                         "Size": {
-                            "description": "Legacy alias of SizeGiB (same GiB value); if both are set, they must be equal",
+                            "description": "Legacy alias of SizeGiB (same GiB value); if both are set, they must be equal.\n\nDeprecated: planned for removal in a future release; use SizeGiB instead.",
                             "type": "string",
                             "example": "150"
                         },
@@ -21942,7 +21942,7 @@ const docTemplate = `{
                             ]
                         },
                         "StorageSize": {
-                            "description": "Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility",
+                            "description": "Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility.\n\nDeprecated: planned for removal in a future release; use StorageSizeGiB instead.",
                             "type": "string",
                             "example": "100"
                         },
@@ -22124,7 +22124,7 @@ const docTemplate = `{
                     "example": "Available"
                 },
                 "StorageSize": {
-                    "description": "Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility",
+                    "description": "Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility.\n\nDeprecated: planned for removal in a future release; use StorageSizeGiB instead.",
                     "type": "string",
                     "example": "100"
                 },
@@ -23055,7 +23055,7 @@ const docTemplate = `{
                             "example": "vm-01"
                         },
                         "RootDiskSize": {
-                            "description": "Legacy alias of RootDiskSizeGiB (same GiB value); set only RootDiskSizeGiB",
+                            "description": "Legacy alias of RootDiskSizeGiB (same GiB value); set only RootDiskSizeGiB.\n\nDeprecated: planned for removal in a future release; use RootDiskSizeGiB instead.",
                             "type": "string",
                             "example": "30"
                         },

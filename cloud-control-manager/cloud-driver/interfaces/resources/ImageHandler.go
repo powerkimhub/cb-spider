@@ -58,6 +58,8 @@ type ImageInfo struct {
 	// Minimum root disk size of the image in decimal GB (10^9 bytes), converted by the Spider server from OSDiskSizeGiB.
 	// A VM cannot be created with a root disk smaller than this size.
 	// "-1": the CSP does not provide the value, "0": the CSP provides the field but no value.
+	//
+	// Deprecated: planned for removal in a future release; use OSDiskSizeGiB instead.
 	OSDiskSizeGB string `json:"OSDiskSizeGB" validate:"required" example:"9"`
 	// Minimum root disk size of the image in GiB (2^30 bytes), set by the driver from the CSP value.
 	// A VM cannot be created with a root disk smaller than this size. "-1" and "0" mean the same as in OSDiskSizeGB.

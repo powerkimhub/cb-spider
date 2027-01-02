@@ -30,7 +30,10 @@ type DBSpecInfo struct {
 	// {-1,-1} means "no per-spec constraint known" (falls back to RDBMSMetaInfo.StorageSizeRangeGiB).
 	// StorageSizeRangeGB is the same range in decimal GB (10^9 bytes), derived by the Spider server.
 	StorageSizeRangeGiB StorageSizeRange `json:"StorageSizeRangeGiB,omitempty"`
-	StorageSizeRangeGB  StorageSizeRange `json:"StorageSizeRangeGB,omitempty"` // Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB
+	// Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB.
+	//
+	// Deprecated: planned for removal in a future release; use StorageSizeRangeGiB instead.
+	StorageSizeRangeGB StorageSizeRange `json:"StorageSizeRangeGB,omitempty"`
 
 	// DataSource records, per field name, whether that field's value was obtained live
 	// from the CSP API ("API") or is a fixed/unconvertible value ("Static") for this

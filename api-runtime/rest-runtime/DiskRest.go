@@ -109,12 +109,15 @@ type DiskCreateRequest struct {
 	ConnectionName  string `json:"ConnectionName" validate:"required" example:"aws-connection"`
 	IDTransformMode string `json:"IDTransformMode,omitempty" validate:"omitempty" example:"ON"` // ON: transform CSP ID, OFF: no-transform CSP ID
 	ReqInfo         struct {
-		Name        string          `json:"Name" validate:"required" example:"disk-01"`
-		Zone        string          `json:"Zone,omitempty" validate:"omitempty" example:"us-east-1b"` // target zone for the disk, if not specified, it will be created in the same zone as the Connection.
-		DiskType    string          `json:"DiskType" validate:"required" example:"gp2"`               // gp2 or default, if not specified, default is used
-		DiskSizeGiB string          `json:"DiskSizeGiB,omitempty" validate:"omitempty" example:"100"` // Disk size in GiB: 100 or default; if not specified, default is used
-		DiskSize    string          `json:"DiskSize,omitempty" validate:"omitempty" example:"100"`    // Legacy alias of DiskSizeGiB (same GiB value); if both are set, they must be equal
-		TagList     []cres.KeyValue `json:"TagList,omitempty" validate:"omitempty"`
+		Name        string `json:"Name" validate:"required" example:"disk-01"`
+		Zone        string `json:"Zone,omitempty" validate:"omitempty" example:"us-east-1b"` // target zone for the disk, if not specified, it will be created in the same zone as the Connection.
+		DiskType    string `json:"DiskType" validate:"required" example:"gp2"`               // gp2 or default, if not specified, default is used
+		DiskSizeGiB string `json:"DiskSizeGiB,omitempty" validate:"omitempty" example:"100"` // Disk size in GiB: 100 or default; if not specified, default is used
+		// Legacy alias of DiskSizeGiB (same GiB value); if both are set, they must be equal.
+		//
+		// Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
+		DiskSize string          `json:"DiskSize,omitempty" validate:"omitempty" example:"100"`
+		TagList  []cres.KeyValue `json:"TagList,omitempty" validate:"omitempty"`
 	} `json:"ReqInfo" validate:"required"`
 }
 
@@ -300,7 +303,10 @@ type DiskSizeIncreaseRequest struct {
 	ConnectionName string `json:"ConnectionName" validate:"required" example:"aws-connection"`
 	ReqInfo        struct {
 		SizeGiB string `json:"SizeGiB,omitempty" validate:"omitempty" example:"150"` // New disk size in GiB
-		Size    string `json:"Size,omitempty" validate:"omitempty" example:"150"`    // Legacy alias of SizeGiB (same GiB value); if both are set, they must be equal
+		// Legacy alias of SizeGiB (same GiB value); if both are set, they must be equal.
+		//
+		// Deprecated: planned for removal in a future release; use SizeGiB instead.
+		Size string `json:"Size,omitempty" validate:"omitempty" example:"150"`
 	} `json:"ReqInfo" validate:"required"`
 }
 
