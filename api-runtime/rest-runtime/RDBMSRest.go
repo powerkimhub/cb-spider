@@ -41,8 +41,11 @@ type RDBMSInfoResponse struct {
 
 	StorageType    string `json:"StorageType,omitempty" example:"gp2"`
 	StorageSizeGiB string `json:"StorageSizeGiB" example:"100"` // Storage size in GiB (2^30 bytes)
-	StorageSize    string `json:"StorageSize" example:"100"`    // Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility
-	Iops           string `json:"Iops,omitempty" example:"3000"`
+	// Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility.
+	//
+	// Deprecated: planned for removal in a future release; use StorageSizeGiB instead.
+	StorageSize string `json:"StorageSize" example:"100"`
+	Iops        string `json:"Iops,omitempty" example:"3000"`
 
 	SubnetIIDs        []cres.IID `json:"SubnetIIDs,omitempty"`
 	SecurityGroupIIDs []cres.IID `json:"SecurityGroupIIDs,omitempty"`
@@ -210,7 +213,10 @@ type RDBMSCreateRequest struct {
 		// StorageSizeGiB: storage size in GiB (2^30 bytes). StorageSize: legacy alias of StorageSizeGiB
 		// (same GiB value), kept for backward compatibility. Set either one; if both are set, they must be equal.
 		StorageSizeGiB string `json:"StorageSizeGiB,omitempty" validate:"omitempty" example:"100"`
-		StorageSize    string `json:"StorageSize,omitempty" validate:"omitempty" example:"100"` // Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility
+		// Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility.
+		//
+		// Deprecated: planned for removal in a future release; use StorageSizeGiB instead.
+		StorageSize string `json:"StorageSize,omitempty" validate:"omitempty" example:"100"`
 
 		// StorageType: storage volume type. Use GetMetaInfo() to discover available options per CSP.
 		// OpenStack: configurable at creation time, but Trove API does not return this field in responses (always "NA").

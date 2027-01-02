@@ -20,6 +20,8 @@ type VMSpecInfo struct {
 	// Total size of the local disks (instance storage, temporary disk, local root disk) bundled with the spec,
 	// in decimal GB (10^9 bytes), converted by the Spider server from DiskSizeGiB.
 	// "-1": the CSP does not provide the value, "0": the CSP provides the field but no value (e.g. no local disk).
+	//
+	// Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
 	DiskSizeGB string `json:"DiskSizeGB" validate:"required" example:"81"`
 	// Total size of the local disks bundled with the spec in GiB (2^30 bytes), set by the driver from the CSP value.
 	// "-1" and "0" mean the same as in DiskSizeGB.
@@ -46,9 +48,13 @@ type GpuInfo struct {
 
 	// Memory size per GPU in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.
 	// "-1": the CSP does not provide the value, "0": the CSP provides the field but no value.
+	//
+	// Deprecated: planned for removal in a future release; use MemSizeGiB instead.
 	MemSizeGB string `json:"MemSizeGB,omitempty" validate:"omitempty" example:"43"`
 	// Total memory size of all GPUs in decimal GB (10^9 bytes), converted by the Spider server from TotalMemSizeGiB.
 	// "-1" and "0" mean the same as in MemSizeGB.
+	//
+	// Deprecated: planned for removal in a future release; use TotalMemSizeGiB instead.
 	TotalMemSizeGB string `json:"TotalMemSizeGB,omitempty" validate:"omitempty" example:"344"`
 	// Memory size per GPU in GiB (2^30 bytes), set by the driver from the CSP value (e.g. A100 40GB => "40").
 	// "-1" and "0" mean the same as in MemSizeGB.
@@ -77,9 +83,13 @@ type AcceleratorInfo struct {
 
 	// Memory size per device available to the VM in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.
 	// "-1": the CSP does not provide the value, "0": the CSP provides the field but no value.
+	//
+	// Deprecated: planned for removal in a future release; use MemSizeGiB instead.
 	MemSizeGB string `json:"MemSizeGB,omitempty" validate:"omitempty" example:"43"`
 	// Total memory size of all devices available to the VM in decimal GB (10^9 bytes),
 	// converted by the Spider server from TotalMemSizeGiB. "-1" and "0" mean the same as in MemSizeGB.
+	//
+	// Deprecated: planned for removal in a future release; use TotalMemSizeGiB instead.
 	TotalMemSizeGB string `json:"TotalMemSizeGB,omitempty" validate:"omitempty" example:"344"`
 	// Memory size per device available to the VM in GiB (2^30 bytes), set by the driver from the CSP value.
 	// "-1" and "0" mean the same as in MemSizeGB.

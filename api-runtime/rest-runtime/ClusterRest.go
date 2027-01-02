@@ -167,7 +167,10 @@ type ClusterNodeGroupRequest struct {
 	VMSpecName      string `json:"VMSpecName" validate:"omitempty"`                             // Some CSPs may not support or limit specs. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 	RootDiskType    string `json:"RootDiskType,omitempty" validate:"omitempty"`                 // Some CSPs may not support or limit types. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 	RootDiskSizeGiB string `json:"RootDiskSizeGiB,omitempty" validate:"omitempty" example:"50"` // Node root disk size in GiB: "", "default", "50", ... Some CSPs may not support or limit sizes. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
-	RootDiskSize    string `json:"RootDiskSize,omitempty" validate:"omitempty"`                 // Legacy alias of RootDiskSizeGiB (same GiB value); if both are set, they must be equal.
+	// Legacy alias of RootDiskSizeGiB (same GiB value); if both are set, they must be equal.
+	//
+	// Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
+	RootDiskSize    string `json:"RootDiskSize,omitempty" validate:"omitempty"`
 	KeyPairName     string `json:"KeyPairName" validate:"required" example:"keypair-01"`
 	OnAutoScaling   string `json:"OnAutoScaling" validate:"required" example:"true"`
 	DesiredNodeSize string `json:"DesiredNodeSize" validate:"required" example:"2"`

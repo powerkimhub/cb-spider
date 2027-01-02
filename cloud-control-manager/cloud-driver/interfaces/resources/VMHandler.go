@@ -62,6 +62,8 @@ type VMReqInfo struct {
 	RootDiskSizeGiB string
 	// RootDiskSize: legacy alias of RootDiskSizeGiB with the same GiB value, kept for backward compatibility.
 	// The Spider server sets both to the same value (see NormalizeVMRootDiskSizeRequest).
+	//
+	// Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
 	RootDiskSize string
 
 	DataDiskIIDs []IID
@@ -135,11 +137,17 @@ type VMInfo struct {
 
 	KeyPairIId IID `json:"KeyPairIId" validate:"required"` // example:"{NameId: 'keypair-01', SystemId: 'keypair-12345678'}"
 
-	RootDiskType    string `json:"RootDiskType" validate:"required" example:"gp2"`         // "gp2", "Premium SSD", ...
-	RootDiskSizeGiB string `json:"RootDiskSizeGiB" validate:"required" example:"50"`       // Root disk size in GiB (2^30 bytes), set by the driver; the primary field. Empty if the CSP does not report it.
-	RootDiskSizeGB  string `json:"RootDiskSizeGB" validate:"required" example:"54"`        // The same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB
-	RootDiskSize    string `json:"RootDiskSize" validate:"required" example:"50"`          // Legacy alias of RootDiskSizeGiB (same GiB value), kept for backward compatibility
-	RootDeviceName  string `json:"RootDeviceName" validate:"required" example:"/dev/sda1"` // "/dev/sda1", ...
+	RootDiskType    string `json:"RootDiskType" validate:"required" example:"gp2"`   // "gp2", "Premium SSD", ...
+	RootDiskSizeGiB string `json:"RootDiskSizeGiB" validate:"required" example:"50"` // Root disk size in GiB (2^30 bytes), set by the driver; the primary field. Empty if the CSP does not report it.
+	// The same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB.
+	//
+	// Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
+	RootDiskSizeGB string `json:"RootDiskSizeGB" validate:"required" example:"54"`
+	// Legacy alias of RootDiskSizeGiB (same GiB value), kept for backward compatibility.
+	//
+	// Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
+	RootDiskSize   string `json:"RootDiskSize" validate:"required" example:"50"`
+	RootDeviceName string `json:"RootDeviceName" validate:"required" example:"/dev/sda1"` // "/dev/sda1", ...
 
 	DataDiskIIDs []IID `json:"DataDiskIIDs,omitempty" validate:"omitempty"` // example:"[{NameId: 'datadisk-01', SystemId: 'datadisk-12345678'}]"
 

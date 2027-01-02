@@ -84,8 +84,12 @@ type NodeGroupInfo struct {
 	// Request: "", "default", "50", ... Response: set by the driver.
 	RootDiskSizeGiB string `json:"RootDiskSizeGiB,omitempty" validate:"omitempty" example:"50"`
 	// RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB in responses.
+	//
+	// Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
 	RootDiskSizeGB string `json:"RootDiskSizeGB,omitempty" validate:"omitempty" example:"54"`
 	// RootDiskSize: legacy alias of RootDiskSizeGiB with the same GiB value, kept for backward compatibility.
+	//
+	// Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
 	RootDiskSize string `json:"RootDiskSize,omitempty" validate:"omitempty" example:"50"`
 	KeyPairIID   IID    `json:"KeyPairIID" validate:"required"`
 

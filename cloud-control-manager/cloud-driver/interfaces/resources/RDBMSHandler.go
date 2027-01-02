@@ -55,7 +55,10 @@ type RDBMSMetaInfo struct {
 	// set by the driver. StorageSizeRangeGB is the same range in decimal GB (10^9 bytes), derived by
 	// the Spider server from StorageSizeRangeGiB (see FillRDBMSMetaStorageSizeRangeGB).
 	StorageSizeRangeGiB StorageSizeRange `json:"StorageSizeRangeGiB,omitempty"`
-	StorageSizeRangeGB  StorageSizeRange `json:"StorageSizeRangeGB,omitempty"` // Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB
+	// Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB.
+	//
+	// Deprecated: planned for removal in a future release; use StorageSizeRangeGiB instead.
+	StorageSizeRangeGB StorageSizeRange `json:"StorageSizeRangeGB,omitempty"`
 
 	SupportsHighAvailability   bool   `json:"SupportsHighAvailability"`       // true if HA/Multi-AZ can be configured
 	SupportsBackup             bool   `json:"SupportsBackup"`                 // true if managed automatic backup is supported
@@ -254,7 +257,10 @@ type RDBMSInfo struct {
 	// StorageSize: legacy alias of StorageSizeGiB with the same GiB value, kept for backward compatibility.
 	// In a create request, set either one (if both are set, they must be equal).
 	StorageSizeGiB string `json:"StorageSizeGiB" example:"100"`
-	StorageSize    string `json:"StorageSize" example:"100"` // Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility
+	// Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility.
+	//
+	// Deprecated: planned for removal in a future release; use StorageSizeGiB instead.
+	StorageSize string `json:"StorageSize" example:"100"`
 	// Iops: Provisioned IOPS for the storage volume.
 	// AWS: required for io1/io2 (100–64000).
 	// Other CSPs: not used.

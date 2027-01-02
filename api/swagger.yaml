@@ -419,6 +419,8 @@ definitions:
         description: |-
           Memory size per device available to the VM in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.
           "-1": the CSP does not provide the value, "0": the CSP provides the field but no value.
+
+          Deprecated: planned for removal in a future release; use MemSizeGiB instead.
         example: "43"
         type: string
       MemSizeGiB:
@@ -439,6 +441,8 @@ definitions:
         description: |-
           Total memory size of all devices available to the VM in decimal GB (10^9 bytes),
           converted by the Spider server from TotalMemSizeGiB. "-1" and "0" mean the same as in MemSizeGB.
+
+          Deprecated: planned for removal in a future release; use TotalMemSizeGiB instead.
         example: "344"
         type: string
       TotalMemSizeGiB:
@@ -755,8 +759,10 @@ definitions:
       StorageSizeRangeGB:
         allOf:
         - $ref: '#/definitions/spider.StorageSizeRange'
-        description: Same range in decimal GB (10^9 bytes), derived by the Spider
-          server from StorageSizeRangeGiB
+        description: |-
+          Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB.
+
+          Deprecated: planned for removal in a future release; use StorageSizeRangeGiB instead.
       StorageSizeRangeGiB:
         allOf:
         - $ref: '#/definitions/spider.StorageSizeRange'
@@ -859,13 +865,17 @@ definitions:
         description: The time when the disk was created
         type: string
       DiskSize:
-        description: Legacy alias of DiskSizeGiB (same GiB value), kept for backward
-          compatibility
+        description: |-
+          Legacy alias of DiskSizeGiB (same GiB value), kept for backward compatibility.
+
+          Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
         example: "100"
         type: string
       DiskSizeGB:
-        description: The same size in decimal GB (10^9 bytes), derived by the Spider
-          server from DiskSizeGiB in responses
+        description: |-
+          The same size in decimal GB (10^9 bytes), derived by the Spider server from DiskSizeGiB in responses.
+
+          Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
         example: "107"
         type: string
       DiskSizeGiB:
@@ -1071,6 +1081,8 @@ definitions:
         description: |-
           Memory size per GPU in decimal GB (10^9 bytes), converted by the Spider server from MemSizeGiB.
           "-1": the CSP does not provide the value, "0": the CSP provides the field but no value.
+
+          Deprecated: planned for removal in a future release; use MemSizeGiB instead.
         example: "43"
         type: string
       MemSizeGiB:
@@ -1091,6 +1103,8 @@ definitions:
         description: |-
           Total memory size of all GPUs in decimal GB (10^9 bytes), converted by the Spider server from TotalMemSizeGiB.
           "-1" and "0" mean the same as in MemSizeGB.
+
+          Deprecated: planned for removal in a future release; use TotalMemSizeGiB instead.
         example: "344"
         type: string
       TotalMemSizeGiB:
@@ -1199,6 +1213,8 @@ definitions:
           Minimum root disk size of the image in decimal GB (10^9 bytes), converted by the Spider server from OSDiskSizeGiB.
           A VM cannot be created with a root disk smaller than this size.
           "-1": the CSP does not provide the value, "0": the CSP provides the field but no value.
+
+          Deprecated: planned for removal in a future release; use OSDiskSizeGiB instead.
         example: "9"
         type: string
       OSDiskSizeGiB:
@@ -1587,13 +1603,17 @@ definitions:
         example: true
         type: boolean
       RootDiskSize:
-        description: 'RootDiskSize: legacy alias of RootDiskSizeGiB with the same
-          GiB value, kept for backward compatibility.'
+        description: |-
+          RootDiskSize: legacy alias of RootDiskSizeGiB with the same GiB value, kept for backward compatibility.
+
+          Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
         example: "50"
         type: string
       RootDiskSizeGB:
-        description: 'RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived
-          by the Spider server from RootDiskSizeGiB in responses.'
+        description: |-
+          RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB in responses.
+
+          Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
         example: "54"
         type: string
       RootDiskSizeGiB:
@@ -1986,8 +2006,10 @@ definitions:
       StorageSizeRangeGB:
         allOf:
         - $ref: '#/definitions/spider.StorageSizeRange'
-        description: Same range in decimal GB (10^9 bytes), derived by the Spider
-          server from StorageSizeRangeGiB
+        description: |-
+          Same range in decimal GB (10^9 bytes), derived by the Spider server from StorageSizeRangeGiB.
+
+          Deprecated: planned for removal in a future release; use StorageSizeRangeGiB instead.
       StorageSizeRangeGiB:
         allOf:
         - $ref: '#/definitions/spider.StorageSizeRange'
@@ -2419,13 +2441,17 @@ definitions:
         example: /dev/sda1
         type: string
       RootDiskSize:
-        description: Legacy alias of RootDiskSizeGiB (same GiB value), kept for backward
-          compatibility
+        description: |-
+          Legacy alias of RootDiskSizeGiB (same GiB value), kept for backward compatibility.
+
+          Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
         example: "50"
         type: string
       RootDiskSizeGB:
-        description: The same size in decimal GB (10^9 bytes), derived by the Spider
-          server from RootDiskSizeGiB
+        description: |-
+          The same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB.
+
+          Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
         example: "54"
         type: string
       RootDiskSizeGiB:
@@ -2545,6 +2571,8 @@ definitions:
           Total size of the local disks (instance storage, temporary disk, local root disk) bundled with the spec,
           in decimal GB (10^9 bytes), converted by the Spider server from DiskSizeGiB.
           "-1": the CSP does not provide the value, "0": the CSP provides the field but no value (e.g. no local disk).
+
+          Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
         example: "81"
         type: string
       DiskSizeGiB:
@@ -3221,8 +3249,10 @@ definitions:
         example: "true"
         type: string
       RootDiskSize:
-        description: Legacy alias of RootDiskSizeGiB (same GiB value); if both are
-          set, they must be equal.
+        description: |-
+          Legacy alias of RootDiskSizeGiB (same GiB value); if both are set, they must be equal.
+
+          Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
         type: string
       RootDiskSizeGiB:
         description: 'Node root disk size in GiB: "", "default", "50", ... Some CSPs
@@ -3518,8 +3548,10 @@ definitions:
       ReqInfo:
         properties:
           DiskSize:
-            description: Legacy alias of DiskSizeGiB (same GiB value); if both are
-              set, they must be equal
+            description: |-
+              Legacy alias of DiskSizeGiB (same GiB value); if both are set, they must be equal.
+
+              Deprecated: planned for removal in a future release; use DiskSizeGiB instead.
             example: "100"
             type: string
           DiskSizeGiB:
@@ -3611,8 +3643,10 @@ definitions:
       ReqInfo:
         properties:
           Size:
-            description: Legacy alias of SizeGiB (same GiB value); if both are set,
-              they must be equal
+            description: |-
+              Legacy alias of SizeGiB (same GiB value); if both are set, they must be equal.
+
+              Deprecated: planned for removal in a future release; use SizeGiB instead.
             example: "150"
             type: string
           SizeGiB:
@@ -4700,8 +4734,10 @@ definitions:
               type: string
             type: array
           StorageSize:
-            description: Legacy alias of StorageSizeGiB (same GiB value), kept for
-              backward compatibility
+            description: |-
+              Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility.
+
+              Deprecated: planned for removal in a future release; use StorageSizeGiB instead.
             example: "100"
             type: string
           StorageSizeGiB:
@@ -4883,8 +4919,10 @@ definitions:
         - $ref: '#/definitions/spider.RDBMSStatus'
         example: Available
       StorageSize:
-        description: Legacy alias of StorageSizeGiB (same GiB value), kept for backward
-          compatibility
+        description: |-
+          Legacy alias of StorageSizeGiB (same GiB value), kept for backward compatibility.
+
+          Deprecated: planned for removal in a future release; use StorageSizeGiB instead.
         example: "100"
         type: string
       StorageSizeGiB:
@@ -5527,8 +5565,10 @@ definitions:
             example: vm-01
             type: string
           RootDiskSize:
-            description: Legacy alias of RootDiskSizeGiB (same GiB value); set only
-              RootDiskSizeGiB
+            description: |-
+              Legacy alias of RootDiskSizeGiB (same GiB value); set only RootDiskSizeGiB.
+
+              Deprecated: planned for removal in a future release; use RootDiskSizeGiB instead.
             example: "30"
             type: string
           RootDiskSizeGiB:
