@@ -573,7 +573,7 @@
             </div>
 
             <div style="margin-bottom:12px;">
-                <label>File: <span style="color:#999; font-size:11px;">(5 MB minimum per part, except the last)</span></label>
+                <label>File: <span style="color:#999; font-size:11px;">(5 MiB minimum per part, except the last)</span></label>
                 <input type="file" id="mpu-file-input" style="margin-top:4px; display:block; width:100%;">
                 <div id="mpu-file-info" style="font-size:12px; color:#555; margin-top:5px;"></div>
             </div>
@@ -589,11 +589,11 @@
                 <div>
                     <label>Part Size:</label>
                     <select id="mpu-part-size" style="margin-left:8px; padding:4px;" onchange="updateMPUEstimate()">
-                        <option value="5242880">5 MB</option>
-                        <option value="10485760">10 MB</option>
-                        <option value="26214400">25 MB</option>
-                        <option value="52428800" selected>50 MB</option>
-                        <option value="104857600">100 MB</option>
+                        <option value="5242880">5 MiB</option>
+                        <option value="10485760">10 MiB</option>
+                        <option value="26214400">25 MiB</option>
+                        <option value="52428800" selected>50 MiB</option>
+                        <option value="104857600">100 MiB</option>
                     </select>
                 </div>
                 <div id="mpu-estimate" style="font-size:12px; color:#666;"></div>
@@ -2569,11 +2569,11 @@ function formatBytes(bytes) {
     if (!bytes || isNaN(bytes)) return '';
     if (bytes < 1024) return bytes + ' B';
     let kb = bytes/1024;
-    if (kb < 1024) return kb.toFixed(1)+' KB';
+    if (kb < 1024) return kb.toFixed(1)+' KiB';
     let mb = kb/1024;
-    if (mb < 1024) return mb.toFixed(1)+' MB';
+    if (mb < 1024) return mb.toFixed(1)+' MiB';
     let gb = mb/1024;
-    return gb.toFixed(1)+' GB';
+    return gb.toFixed(1)+' GiB';
 }
 
 // Upload URL functions
@@ -2834,7 +2834,7 @@ async function mpuInitiate(bucket, objectKey) {
 // Use XHR for part upload so we can track per-request progress.
 // Note: each PUT request is handled by the Spider server which calls
 // cmrt.UploadPart() with a 60-second server-side context timeout.
-// For large parts (>50 MB) on slow connections this may cause a server-side
+// For large parts (>50 MiB) on slow connections this may cause a server-side
 // timeout. Reduce the part size if uploads fail with timeout errors.
 function mpuUploadPartXHR(bucket, objectKey, uploadId, partNumber, chunk) {
     return new Promise(function(resolve, reject) {

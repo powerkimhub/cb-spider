@@ -213,7 +213,7 @@ func (vmHandler *TencentVMHandler) StartVM(vmReqInfo irs.VMReqInfo) (irs.VMInfo,
 			imageSize := *imageInfo.ImageSize
 			cblogger.Info("image : ", imageSize)
 
-			cblogger.Infof("Requested root disk size %dGB (image %dGB); validation is delegated to Tencent.", rootDiskSize, imageSize)
+			cblogger.Infof("Requested root disk size %dGiB (image %dGiB); validation is delegated to Tencent.", rootDiskSize, imageSize)
 
 			cblogger.Info("rootDiskSize : ", rootDiskSize)
 			cblogger.Info("rootDiskSize : ", common.Int64Ptr(rootDiskSize))
