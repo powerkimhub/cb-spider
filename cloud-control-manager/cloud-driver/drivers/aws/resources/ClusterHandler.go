@@ -1302,7 +1302,7 @@ func (ClusterHandler *AwsClusterHandler) AddNodeGroup(clusterIID irs.IID, nodeGr
 	}
 
 	// Set optional fields beyond the required ones
-	rootDiskSize, _ := strconv.ParseInt(nodeGroupReqInfo.RootDiskSize, 10, 64)
+	rootDiskSize, _ := strconv.ParseInt(nodeGroupReqInfo.RootDiskSizeGiB, 10, 64)
 	if rootDiskSize > 0 {
 		input.DiskSize = aws.Int64(rootDiskSize)
 	}
@@ -2338,7 +2338,7 @@ func (NodeGroupHandler *AwsClusterHandler) convertNodeGroup(nodeGroupOutput *eks
 		}
 	}
 
-	nodeGroupInfo.RootDiskSize = strconv.FormatInt(aws.Int64Value(rootDiskSize), 10)
+	nodeGroupInfo.RootDiskSizeGiB = strconv.FormatInt(aws.Int64Value(rootDiskSize), 10)
 
 	// Using irs.StructToKeyValueList()
 	nodeGroupInfo.KeyValueList = irs.StructToKeyValueList(nodeGroup)

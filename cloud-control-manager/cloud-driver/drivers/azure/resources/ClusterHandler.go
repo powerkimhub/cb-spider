@@ -1067,9 +1067,9 @@ func checkValidationNodeGroups(nodeGroups []irs.NodeGroupInfo, virtualMachineSiz
 		if nodeGroup.RootDiskType != "" && !strings.EqualFold(nodeGroup.RootDiskType, "default") && !strings.EqualFold(nodeGroup.RootDiskType, PremiumSSD) {
 			return fmt.Errorf("the RootDiskType of the Azure Cluster NodeGroup provides Premium SSDs only. Set the RootDiskType of NodeGroup to default or Premium SSD")
 		}
-		// RootDiskSize
-		if nodeGroup.RootDiskSize != "" && nodeGroup.RootDiskSize != "default" {
-			_, err := strconv.Atoi(nodeGroup.RootDiskSize)
+		// RootDiskSizeGiB
+		if nodeGroup.RootDiskSizeGiB != "" && nodeGroup.RootDiskSizeGiB != "default" {
+			_, err := strconv.Atoi(nodeGroup.RootDiskSizeGiB)
 			if err != nil {
 				return errors.New("invalid NodeGroup RootDiskSize")
 			}
@@ -1504,10 +1504,10 @@ func generateAgentPoolProfileList(info irs.ClusterInfo, targetSubnet armnetwork.
 func generateAgentPoolProfileProperties(nodeGroupInfo irs.NodeGroupInfo, subnet armnetwork.Subnet, ac *AzureClusterHandler) (armcontainerservice.ManagedClusterAgentPoolProfileProperties, error) {
 	var nodeOSDiskSize *int32
 
-	if nodeGroupInfo.RootDiskSize == "" || nodeGroupInfo.RootDiskSize == "default" {
+	if nodeGroupInfo.RootDiskSizeGiB == "" || nodeGroupInfo.RootDiskSizeGiB == "default" {
 		nodeOSDiskSize = nil
 	} else {
-		osDiskSize, err := strconv.Atoi(nodeGroupInfo.RootDiskSize)
+		osDiskSize, err := strconv.Atoi(nodeGroupInfo.RootDiskSizeGiB)
 		if err != nil {
 			return armcontainerservice.ManagedClusterAgentPoolProfileProperties{}, errors.New("invalid NodeGroup RootDiskSize")
 		}
@@ -1547,10 +1547,10 @@ func generateAgentPoolProfileProperties(nodeGroupInfo irs.NodeGroupInfo, subnet 
 func generateAgentPoolProfile(nodeGroupInfo irs.NodeGroupInfo, subnet armnetwork.Subnet, ac *AzureClusterHandler) (armcontainerservice.ManagedClusterAgentPoolProfile, error) {
 	var nodeOSDiskSize *int32
 
-	if nodeGroupInfo.RootDiskSize == "" || nodeGroupInfo.RootDiskSize == "default" {
+	if nodeGroupInfo.RootDiskSizeGiB == "" || nodeGroupInfo.RootDiskSizeGiB == "default" {
 		nodeOSDiskSize = nil
 	} else {
-		osDiskSize, err := strconv.Atoi(nodeGroupInfo.RootDiskSize)
+		osDiskSize, err := strconv.Atoi(nodeGroupInfo.RootDiskSizeGiB)
 		if err != nil {
 			return armcontainerservice.ManagedClusterAgentPoolProfile{}, errors.New("invalid NodeGroup RootDiskSize")
 		}
@@ -2418,7 +2418,7 @@ func convertNodePairToNodeInfo(nodePoolPair NodePoolPair, clusterCommonSSHKey ir
 		},
 		VMSpecName:      VMSpecName,
 		RootDiskType:    rootDiskType,
-		RootDiskSize:    RootDiskSize,
+		RootDiskSizeGiB: RootDiskSize,
 		KeyPairIID:      clusterCommonSSHKey,
 		Status:          getNodeInfoStatus(agentPool, scaleSet),
 		OnAutoScaling:   OnAutoScaling,

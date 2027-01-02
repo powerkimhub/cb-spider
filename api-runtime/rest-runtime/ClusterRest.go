@@ -9,6 +9,7 @@
 package restruntime
 
 import (
+	"errors"
 	"fmt"
 
 	cmrt "github.com/cloud-barista/cb-spider/api-runtime/common-runtime"
@@ -162,10 +163,11 @@ type ClusterCreateRequest struct {
 // ClusterNodeGroupRequest represents the request body for a Node Group in a Cluster.
 type ClusterNodeGroupRequest struct {
 	Name            string `json:"Name" validate:"required" example:"nodegroup-01"`
-	ImageName       string `json:"ImageName" validate:"omitempty"`              // Some CSPs may not support or limit images. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
-	VMSpecName      string `json:"VMSpecName" validate:"omitempty"`             // Some CSPs may not support or limit specs. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
-	RootDiskType    string `json:"RootDiskType,omitempty" validate:"omitempty"` // Some CSPs may not support or limit types. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
-	RootDiskSize    string `json:"RootDiskSize,omitempty" validate:"omitempty"` // Some CSPs may not support or limit sizes. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+	ImageName       string `json:"ImageName" validate:"omitempty"`                              // Some CSPs may not support or limit images. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+	VMSpecName      string `json:"VMSpecName" validate:"omitempty"`                             // Some CSPs may not support or limit specs. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+	RootDiskType    string `json:"RootDiskType,omitempty" validate:"omitempty"`                 // Some CSPs may not support or limit types. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+	RootDiskSizeGiB string `json:"RootDiskSizeGiB,omitempty" validate:"omitempty" example:"50"` // Node root disk size in GiB: "", "default", "50", ... Some CSPs may not support or limit sizes. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+	RootDiskSize    string `json:"RootDiskSize,omitempty" validate:"omitempty"`                 // Legacy alias of RootDiskSizeGiB (same GiB value); if both are set, they must be equal.
 	KeyPairName     string `json:"KeyPairName" validate:"required" example:"keypair-01"`
 	OnAutoScaling   string `json:"OnAutoScaling" validate:"required" example:"true"`
 	DesiredNodeSize string `json:"DesiredNodeSize" validate:"required" example:"2"`
@@ -216,6 +218,9 @@ func CreateCluster(c echo.Context) error {
 	// Call common-runtime API
 	result, err := cmrt.CreateCluster(req.ConnectionName, CLUSTER, reqInfo, req.IDTransformMode)
 	if err != nil {
+		if errors.Is(err, cmrt.ErrInvalidClusterRequest) {
+			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+		}
 		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
 	}
 
@@ -403,6 +408,9 @@ func AddNodeGroup(c echo.Context) error {
 	// Call common-runtime API
 	result, err := cmrt.AddNodeGroup(req.ConnectionName, NODEGROUP, clusterName, reqInfo, req.IDTransformMode)
 	if err != nil {
+		if errors.Is(err, cmrt.ErrInvalidClusterRequest) {
+			return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+		}
 		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
 	}
 
@@ -756,12 +764,13 @@ func convertNodeGroup(ngReq ClusterNodeGroupRequest) (cres.NodeGroupInfo, error)
 	}
 
 	nodeGroupInfo := cres.NodeGroupInfo{
-		IId:          cres.IID{ngReq.Name, ""},
-		ImageIID:     cres.IID{ngReq.ImageName, ""},
-		VMSpecName:   ngReq.VMSpecName,
-		RootDiskType: ngReq.RootDiskType,
-		RootDiskSize: ngReq.RootDiskSize,
-		KeyPairIID:   cres.IID{ngReq.KeyPairName, ""},
+		IId:             cres.IID{NameId: ngReq.Name},
+		ImageIID:        cres.IID{NameId: ngReq.ImageName},
+		VMSpecName:      ngReq.VMSpecName,
+		RootDiskType:    ngReq.RootDiskType,
+		RootDiskSizeGiB: ngReq.RootDiskSizeGiB,
+		RootDiskSize:    ngReq.RootDiskSize,
+		KeyPairIID:      cres.IID{NameId: ngReq.KeyPairName},
 
 		OnAutoScaling:   on,
 		DesiredNodeSize: desired,

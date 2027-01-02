@@ -1745,7 +1745,7 @@ func testClusterHandler(config Config) {
 			IId:             irs.IID{NameId: configNodeGroup.IID.NameId},
 			VMSpecName:      configNodeGroup.VMSpecName,
 			RootDiskType:    configNodeGroup.RootDiskType,
-			RootDiskSize:    configNodeGroup.RootDiskSize,
+			RootDiskSizeGiB: configNodeGroup.RootDiskSize,
 			KeyPairIID:      irs.IID{NameId: configNodeGroup.KeyPairIID.NameId},
 			OnAutoScaling:   configNodeGroup.OnAutoScaling,
 			DesiredNodeSize: configNodeGroup.DesireNodeSize,

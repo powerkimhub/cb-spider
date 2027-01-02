@@ -1161,7 +1161,7 @@ func getNodeGroupInfo(access_key, access_secret, region_id, cluster_id, node_gro
 			if lc.SystemDisk != nil {
 				nodeGroupInfo.RootDiskType = derefString(lc.SystemDisk.DiskType)
 				if lc.SystemDisk.DiskSize != nil {
-					nodeGroupInfo.RootDiskSize = fmt.Sprintf("%d", *lc.SystemDisk.DiskSize)
+					nodeGroupInfo.RootDiskSizeGiB = fmt.Sprintf("%d", *lc.SystemDisk.DiskSize)
 				}
 			}
 			if lc.LoginSettings != nil && len(lc.LoginSettings.KeyIds) > 0 {
@@ -1414,7 +1414,7 @@ func getNodeGroupRequest(clusterHandler *TencentClusterHandler, cluster_id strin
 	vpc_id := cluster.Network.VpcIID.SystemId
 	subnet_id := cluster.Network.SubnetIIDs[0].SystemId
 	security_group_id := cluster.Network.SecurityGroupIIDs[0].SystemId
-	disk_size, _ := strconv.ParseInt(nodeGroupReqInfo.RootDiskSize, 10, 64)
+	disk_size, _ := strconv.ParseInt(nodeGroupReqInfo.RootDiskSizeGiB, 10, 64)
 
 	strSystemDisk := ""
 	switch {

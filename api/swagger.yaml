@@ -1573,7 +1573,19 @@ definitions:
         example: true
         type: boolean
       RootDiskSize:
-        description: in GB
+        description: 'RootDiskSize: legacy alias of RootDiskSizeGiB with the same
+          GiB value, kept for backward compatibility.'
+        example: "50"
+        type: string
+      RootDiskSizeGB:
+        description: 'RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived
+          by the Spider server from RootDiskSizeGiB in responses.'
+        example: "54"
+        type: string
+      RootDiskSizeGiB:
+        description: |-
+          RootDiskSizeGiB: node root disk size in GiB (2^30 bytes), the unit of the CSP disk APIs; the primary field.
+          Request: "", "default", "50", ... Response: set by the driver.
         example: "50"
         type: string
       RootDiskType:
@@ -2736,7 +2748,7 @@ definitions:
           type: string
         type: array
       RootDiskSize:
-        description: Supported root disk sizes (in GB).
+        description: Supported root disk sizes (in GiB).
         items:
           type: string
         type: array
@@ -3195,7 +3207,13 @@ definitions:
         example: "true"
         type: string
       RootDiskSize:
-        description: Some CSPs may not support or limit sizes. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+        description: Legacy alias of RootDiskSizeGiB (same GiB value); if both are
+          set, they must be equal.
+        type: string
+      RootDiskSizeGiB:
+        description: 'Node root disk size in GiB: "", "default", "50", ... Some CSPs
+          may not support or limit sizes. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)'
+        example: "50"
         type: string
       RootDiskType:
         description: Some CSPs may not support or limit types. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)

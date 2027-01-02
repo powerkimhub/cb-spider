@@ -110,9 +110,9 @@ func TestCreateCluster(t *testing.T) {
 					NameId:   "ubuntu 18.04",
 					SystemId: "2717ec03-3a4d-4728-b372-183065facdba",
 				},
-				VMSpecName:   "13646526-0bb9-400b-929f-797fdb7547eb", // flavor_id,
-				RootDiskType: "General HDD",
-				RootDiskSize: "20", // root_volume_size
+				VMSpecName:      "13646526-0bb9-400b-929f-797fdb7547eb", // flavor_id,
+				RootDiskType:    "General HDD",
+				RootDiskSizeGiB: "20", // root_volume_size
 				KeyPairIID: irs.IID{
 					NameId:   "kp1",
 					SystemId: "",
@@ -200,7 +200,7 @@ func TestAddNodeGroup(t *testing.T) {
 			ImageIID:        irs.IID{NameId: "", SystemId: "2717ec03-3a4d-4728-b372-183065facdba"},
 			VMSpecName:      "13646526-0bb9-400b-929f-797fdb7547eb",
 			RootDiskType:    "General HDD",
-			RootDiskSize:    "20",
+			RootDiskSizeGiB: "20",
 			KeyPairIID:      irs.IID{NameId: "kp1", SystemId: ""},
 			OnAutoScaling:   true,
 			MinNodeSize:     1,

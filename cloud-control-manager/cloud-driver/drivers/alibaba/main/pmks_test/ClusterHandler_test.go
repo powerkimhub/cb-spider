@@ -136,7 +136,7 @@ func TestCreateClusterWith1NodeGroup(t *testing.T) {
 				// ImageIID:        irs.IID{NameId: "", SystemId: "ubuntu_20_04_x64_20G_alibase_20220824.vhd"}, // optional, not working
 				VMSpecName:      "ecs.c6.xlarge",
 				RootDiskType:    "cloud_essd",
-				RootDiskSize:    "70",
+				RootDiskSizeGiB: "70",
 				KeyPairIID:      irs.IID{NameId: "kp1", SystemId: ""},
 				OnAutoScaling:   true,
 				DesiredNodeSize: 1,
@@ -211,7 +211,7 @@ func TestAddNodeGroup(t *testing.T) {
 		// ImageIID:        irs.IID{NameId: "", SystemId: "ubuntu_20_04_x64_20G_alibase_20220824.vhd"}, // optional, no effect even when set
 		VMSpecName:      "ecs.c6.xlarge",
 		RootDiskType:    "cloud_essd",
-		RootDiskSize:    "70",
+		RootDiskSizeGiB: "70",
 		KeyPairIID:      irs.IID{NameId: "kp1", SystemId: ""},
 		OnAutoScaling:   true,
 		DesiredNodeSize: 0, // not supported.
@@ -242,7 +242,7 @@ func TestAddNodeGroupTokyo(t *testing.T) {
 		// ImageIID:        irs.IID{NameId: "", SystemId: "ubuntu_20_04_x64_20G_alibase_20220824.vhd"}, // optional, no effect even when set
 		VMSpecName:      "ecs.c6.xlarge",
 		RootDiskType:    "cloud_essd",
-		RootDiskSize:    "70",
+		RootDiskSizeGiB: "70",
 		KeyPairIID:      irs.IID{NameId: "kp1", SystemId: ""},
 		OnAutoScaling:   true,
 		DesiredNodeSize: 2,

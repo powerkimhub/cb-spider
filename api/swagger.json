@@ -17648,7 +17648,17 @@
                     "example": true
                 },
                 "RootDiskSize": {
-                    "description": "in GB",
+                    "description": "RootDiskSize: legacy alias of RootDiskSizeGiB with the same GiB value, kept for backward compatibility.",
+                    "type": "string",
+                    "example": "50"
+                },
+                "RootDiskSizeGB": {
+                    "description": "RootDiskSizeGB: the same size in decimal GB (10^9 bytes), derived by the Spider server from RootDiskSizeGiB in responses.",
+                    "type": "string",
+                    "example": "54"
+                },
+                "RootDiskSizeGiB": {
+                    "description": "RootDiskSizeGiB: node root disk size in GiB (2^30 bytes), the unit of the CSP disk APIs; the primary field.\nRequest: \"\", \"default\", \"50\", ... Response: set by the driver.",
                     "type": "string",
                     "example": "50"
                 },
@@ -19225,7 +19235,7 @@
                     }
                 },
                 "RootDiskSize": {
-                    "description": "Supported root disk sizes (in GB).",
+                    "description": "Supported root disk sizes (in GiB).",
                     "type": "array",
                     "items": {
                         "type": "string"
@@ -19861,8 +19871,13 @@
                     "example": "true"
                 },
                 "RootDiskSize": {
-                    "description": "Some CSPs may not support or limit sizes. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing\u0026ouid=108635813398159139552\u0026rtpof=true\u0026sd=true)",
+                    "description": "Legacy alias of RootDiskSizeGiB (same GiB value); if both are set, they must be equal.",
                     "type": "string"
+                },
+                "RootDiskSizeGiB": {
+                    "description": "Node root disk size in GiB: \"\", \"default\", \"50\", ... Some CSPs may not support or limit sizes. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing\u0026ouid=108635813398159139552\u0026rtpof=true\u0026sd=true)",
+                    "type": "string",
+                    "example": "50"
                 },
                 "RootDiskType": {
                     "description": "Some CSPs may not support or limit types. [Ref](https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit?usp=sharing\u0026ouid=108635813398159139552\u0026rtpof=true\u0026sd=true)",

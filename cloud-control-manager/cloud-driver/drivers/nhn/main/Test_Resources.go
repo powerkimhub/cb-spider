@@ -1549,7 +1549,7 @@ func testClusterHandler(config Config) {
 			{
 				IId:             irs.IID{NameId: "nhn-nodegroup-01"},
 				VMSpecName:      "c2.c16m16",
-				RootDiskSize:    "100",
+				RootDiskSizeGiB: "100",
 				KeyPairIID:      irs.IID{NameId: "nhn-test-key"},
 				DesiredNodeSize: 1,
 				MaxNodeSize:     2,
@@ -1559,7 +1559,7 @@ func testClusterHandler(config Config) {
 			//{
 			//	IId:             irs.IID{NameId: "nhn-nodegroup-02"},
 			//	VMSpecName:      "c2.c16m16",
-			//	RootDiskSize:    "default",
+			//	RootDiskSizeGiB: "default",
 			//	KeyPairIID:      irs.IID{NameId: "nhn-test-key"},
 			//	DesiredNodeSize: 1,
 			//	MaxNodeSize:     3,
@@ -1571,7 +1571,7 @@ func testClusterHandler(config Config) {
 	addNodeGroup := irs.NodeGroupInfo{
 		IId:             irs.IID{NameId: "nhn-nodegroup-03"},
 		VMSpecName:      "c2.c16m16",
-		RootDiskSize:    "default",
+		RootDiskSizeGiB: "default",
 		KeyPairIID:      irs.IID{NameId: "nhn-test-key"},
 		DesiredNodeSize: 3,
 		MaxNodeSize:     5,

@@ -595,7 +595,7 @@
                             <th>KeyPair</th>
                             <th>Version</th>
                             <th>Node VM Spec</th>
-                            <th>Node Disk (GB)</th>
+                            <th>Node Disk (GiB)</th>
                             <th>Node Image</th>
                         </tr>
                         {{range $conn := .Connections}}
@@ -715,7 +715,7 @@
         IBM: 'bx2.4x16',
         NCP: 's2-g3'
     };
-    // Node root disk size (GB). NCP NKS requires 100-2000GB (spiderwatch uses 100);
+    // Node root disk size (GiB). NCP NKS requires 100-2000GiB (spiderwatch uses 100);
     // the others use the value of the single-connection Cluster page.
     const CLUSTER_DEFAULT_DISK_GB = { NCP: '100' };
     const CLUSTER_DEFAULT_DISK_GB_OTHERS = '60';
@@ -1112,7 +1112,7 @@
                 ImageName: row.querySelector('.create-image').value.trim(),
                 VMSpecName: spec,
                 RootDiskType: 'default',
-                RootDiskSize: row.querySelector('.create-disk').value.trim() || 'default',
+                RootDiskSizeGiB: row.querySelector('.create-disk').value.trim() || 'default',
                 KeyPairName: keyPair,
                 OnAutoScaling: document.getElementById('onAutoScaling').value,
                 DesiredNodeSize: String(desired),

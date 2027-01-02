@@ -532,7 +532,7 @@ func createCluster(tc *testCtx) {
 			ImageIID:        irs.IID{SystemId: tc.eksAMI},
 			VMSpecName:      eksNodeSpec,
 			RootDiskType:    "default",
-			RootDiskSize:    "default",
+			RootDiskSizeGiB: "default",
 			KeyPairIID:      tc.keyIID,
 			OnAutoScaling:   true,
 			DesiredNodeSize: 1,

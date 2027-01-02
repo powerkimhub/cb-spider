@@ -1813,11 +1813,11 @@ func handleCluster() {
 		IId: irs.IID{NameId: "cb-ack-node-test"},
 
 		// Use default ACK-optimized image
-		ImageIID:     irs.IID{NameId: "default"},
-		VMSpecName:   "ecs.g7.xlarge",
-		RootDiskType: "cloud_essd", // ⚠️ IMPORTANT: Must use cloud_essd (cloud_efficiency fails!)
-		RootDiskSize: "40",
-		KeyPairIID:   irs.IID{SystemId: ""},
+		ImageIID:        irs.IID{NameId: "default"},
+		VMSpecName:      "ecs.g7.xlarge",
+		RootDiskType:    "cloud_essd", // ⚠️ IMPORTANT: Must use cloud_essd (cloud_efficiency fails!)
+		RootDiskSizeGiB: "40",
+		KeyPairIID:      irs.IID{SystemId: ""},
 
 		// Scaling config
 		OnAutoScaling:   true,

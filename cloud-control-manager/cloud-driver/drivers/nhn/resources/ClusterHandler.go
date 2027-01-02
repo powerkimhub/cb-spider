@@ -1035,9 +1035,9 @@ func (nch *NhnCloudClusterHandler) getNodeGroupInfo(clusterId, nodeGroupId, keyP
 			NameId:   imageName,
 			SystemId: imageId,
 		},
-		VMSpecName:   flavorName,
-		RootDiskType: rootDiskType,
-		RootDiskSize: rootDiskSize,
+		VMSpecName:      flavorName,
+		RootDiskType:    rootDiskType,
+		RootDiskSizeGiB: rootDiskSize,
 		KeyPairIID: irs.IID{
 			NameId:   keyPair,
 			SystemId: keyPair,
@@ -1165,10 +1165,10 @@ func (nch *NhnCloudClusterHandler) getLabelsForNodeGroup(nodeGroupInfo *irs.Node
 		}
 	}
 
-	if strings.EqualFold(nodeGroupInfo.RootDiskSize, "") || strings.EqualFold(nodeGroupInfo.RootDiskSize, "default") {
-		nodeGroupInfo.RootDiskSize = DefaultNodeRootDiskSize
+	if strings.EqualFold(nodeGroupInfo.RootDiskSizeGiB, "") || strings.EqualFold(nodeGroupInfo.RootDiskSizeGiB, "default") {
+		nodeGroupInfo.RootDiskSizeGiB = DefaultNodeRootDiskSize
 	}
-	bootVolumeSize := nodeGroupInfo.RootDiskSize
+	bootVolumeSize := nodeGroupInfo.RootDiskSizeGiB
 
 	if strings.EqualFold(nodeGroupInfo.RootDiskType, "") || strings.EqualFold(nodeGroupInfo.RootDiskType, "default") {
 		nodeGroupInfo.RootDiskType = HDD

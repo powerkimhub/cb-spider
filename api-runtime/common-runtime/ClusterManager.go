@@ -832,6 +832,9 @@ func waitForNCPNodeGroupSystemIDs(handler cres.ClusterHandler, providerName stri
 }
 
 func setResourcesNameId(connectionName string, info *cres.ClusterInfo) error {
+	// NodeGroup root disk size: keep RootDiskSizeGiB and its alias equal and derive RootDiskSizeGB
+	cres.FillClusterNodeGroupRootDiskSize(info)
+
 	// NCP: replace temporary NodeGroup IDs in metadb with the IDs the CSP now reports
 	refreshNCPNodeGroupIIDs(connectionName, info.IId.NameId, info.NodeGroupList)
 
@@ -1515,7 +1518,15 @@ func AddNodeGroup(connectionName string, rsType string, clusterName string, reqI
 	return &info, nil
 }
 
+// ErrInvalidClusterRequest marks a Cluster or NodeGroup create request that is invalid (client error).
+var ErrInvalidClusterRequest = errors.New("invalid Cluster request")
+
 func translateRootDiskInfo(providerName string, reqInfo *cres.NodeGroupInfo) error {
+	// RootDiskSizeGiB is the primary field; RootDiskSize is its legacy alias (same GiB value)
+	if err := cres.NormalizeNodeGroupRootDiskSizeRequest(reqInfo); err != nil {
+		return fmt.Errorf("%w: %v", ErrInvalidClusterRequest, err)
+	}
+
 
 	// get Provider's Meta Info
 	cloudOSMetaInfo, err := cim.GetCloudOSMetaInfo(providerName)
@@ -1534,11 +1545,11 @@ func translateRootDiskInfo(providerName string, reqInfo *cres.NodeGroupInfo) err
 			strType := strings.ToUpper(reqInfo.RootDiskType)
 			typeNum, convErr := strconv.Atoi(strings.ReplaceAll(strType, "TYPE", "")) // "TYPE2" => "2" => 2
 			if convErr != nil || typeNum < 1 {
-				return fmt.Errorf("RootDiskType '%s' is not valid: use TYPE1, TYPE2, ..., DEFAULT or a disk type of the CSP", reqInfo.RootDiskType)
+				return fmt.Errorf("%w: RootDiskType '%s' is not valid: use TYPE1, TYPE2, ..., DEFAULT or a disk type of the CSP", ErrInvalidClusterRequest, reqInfo.RootDiskType)
 			}
 			typeMax := len(cloudOSMetaInfo.RootDiskType)
 			if typeMax == 0 {
-				return fmt.Errorf("RootDiskType '%s' is not valid: %s has no root disk types; use DEFAULT", reqInfo.RootDiskType, providerName)
+				return fmt.Errorf("%w: RootDiskType '%s' is not valid: %s has no root disk types; use DEFAULT", ErrInvalidClusterRequest, reqInfo.RootDiskType, providerName)
 			}
 			if typeNum > typeMax {
 				typeNum = typeMax
@@ -1547,16 +1558,17 @@ func translateRootDiskInfo(providerName string, reqInfo *cres.NodeGroupInfo) err
 		}
 	}
 
-	// for Root Disk Size
-	switch strings.ToUpper(reqInfo.RootDiskSize) {
+	// for Root Disk Size (GiB)
+	switch strings.ToUpper(reqInfo.RootDiskSizeGiB) {
 	case "", "DEFAULT": // bypass
+		reqInfo.RootDiskSizeGiB = ""
 		reqInfo.RootDiskSize = ""
 	default: // "100", bypass
-		err := validateRootDiskSize(reqInfo.RootDiskSize)
+		err := validateRootDiskSize(reqInfo.RootDiskSizeGiB)
 		if err != nil {
-			errMSG := reqInfo.RootDiskSize + " is not a valid Root Disk Size: " + err.Error() + "!"
+			errMSG := reqInfo.RootDiskSizeGiB + " is not a valid Root Disk Size: " + err.Error() + "!"
 			cblog.Error(errMSG)
-			return errors.New(errMSG)
+			return fmt.Errorf("%w: %s", ErrInvalidClusterRequest, errMSG)
 		}
 	}
 	return nil
@@ -1825,6 +1837,7 @@ func ChangeNodeGroupScaling(connectionName string, clusterName string, nodeGroup
 	// The scaling change is already applied, so a KeyPair mapping miss must not fail this call.
 	ngInfo.KeyPairIID.NameId = getNodeGroupKeyPairNameId(connectionName, ngInfo.KeyPairIID.SystemId)
 
+	cres.FillNodeGroupRootDiskSize(&ngInfo)
 	return ngInfo, nil
 }
 
