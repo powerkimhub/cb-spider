@@ -66,7 +66,7 @@ func (diskHandler *KtCloudDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs
 
 	// # New Volume Creation Parameters : https://cloud.kt.com/docs/open-api-guide/g/computing/disk-volume
 	reqDiskType := diskReqInfo.DiskType // 'default', 'HDD' or 'SSD'
-	reqDiskSize := diskReqInfo.DiskSize
+	reqDiskSize := diskReqInfo.DiskSizeGiB
 
 	if strings.EqualFold(diskHandler.RegionInfo.Zone, "dfd6f03d-dae5-458e-a2ea-cb6a55d0d994") && strings.EqualFold(reqDiskType, "SSD") {
 		newErr := fmt.Errorf("Invalid Disk Type!! 'KOR-HA' zone does Not support 'SSD' disk type!!")
@@ -102,15 +102,15 @@ func (diskHandler *KtCloudDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs
 		return irs.DiskInfo{}, newErr
 	}
 
-	// # HDD type : 10 ~ 300g (10GB unit specification) (Seoul-M2 zone is available for 400GB and 500GB)
+	// # HDD type : 10 ~ 300g (10GiB unit specification) (Seoul-M2 zone is available for 400GiB and 500GiB)
 	if strings.EqualFold(convertedDiskType, STG_Type) && (reqDiskSizeInt < 10 || reqDiskSizeInt > 500) {
-		newErr := fmt.Errorf("Invalid Disk Size. 'HDD' disk size Must be between 10GB and 500GB.")
+		newErr := fmt.Errorf("invalid disk size: 'HDD' disk size must be between 10GiB and 500GiB")
 		cblogger.Error(newErr.Error())
 		return irs.DiskInfo{}, newErr
 	}
-	// # SSD-provisioned type : 100~800(GB). It can be designated in 100GB units.
+	// # SSD-provisioned type : 100~800(GiB). It can be designated in 100GiB units.
 	if strings.EqualFold(convertedDiskType, SSD_Type) && (reqDiskSizeInt < 100 || reqDiskSizeInt > 800) {
-		newErr := fmt.Errorf("Invalid Disk Size. 'SSD-Provisioned' disk size Must be between 100GB and 800GB.")
+		newErr := fmt.Errorf("invalid disk size: 'SSD-Provisioned' disk size must be between 100GiB and 800GiB")
 		cblogger.Error(newErr.Error())
 		return irs.DiskInfo{}, newErr
 	}
@@ -260,7 +260,7 @@ func (diskHandler *KtCloudDiskHandler) ChangeDiskSize(diskIID irs.IID, newDiskSi
 		return false, newErr
 	}
 
-	curDiskSizeInt, err := strconv.Atoi(diskInfo.DiskSize)
+	curDiskSizeInt, err := strconv.Atoi(diskInfo.DiskSizeGiB)
 	if err != nil {
 		newErr := fmt.Errorf("Failed to Convert Current Disk Size to Int. type. [%v]", err)
 		cblogger.Error(newErr.Error())
@@ -277,7 +277,7 @@ func (diskHandler *KtCloudDiskHandler) ChangeDiskSize(diskIID irs.IID, newDiskSi
 	}
 
 	// TBD
-	if newDiskSizeInt < 10 || newDiskSizeInt > 2000 { // 10~2000(GB)
+	if newDiskSizeInt < 10 || newDiskSizeInt > 2000 { // 10~2000(GiB)
 		newErr := fmt.Errorf("Invalid Disk Size. Disk Size Must be between 10 and 2000.")
 		cblogger.Error(newErr.Error())
 		return false, newErr
@@ -606,7 +606,7 @@ func (diskHandler *KtCloudDiskHandler) mappingDiskInfo(volume *ktsdk.Volume) (ir
 		IId: irs.IID{
 			SystemId: volume.ID,
 		},
-		DiskSize: strconv.FormatInt(volume.Size/(1024*1024*1024), 10),
+		DiskSizeGiB: strconv.FormatInt(volume.Size/(1024*1024*1024), 10),
 		Status:   curStatus,
 		CreatedTime: convertedTime,
 	}

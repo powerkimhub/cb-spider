@@ -156,7 +156,7 @@ func TestListDiskSkipsTerminatedAndKeepsFailedVolumes(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ListDisk failed: %v", err)
 	}
-	if len(list) != 1 || list[0].IId.SystemId != "vol-1" || list[0].DiskSize != "50" || lookupErrorOf(list[0].KeyValueList) == "" {
+	if len(list) != 1 || list[0].IId.SystemId != "vol-1" || list[0].DiskSizeGiB != "50" || lookupErrorOf(list[0].KeyValueList) == "" {
 		t.Fatalf("want only vol-1 with a LookupError, got %+v", list)
 	}
 }

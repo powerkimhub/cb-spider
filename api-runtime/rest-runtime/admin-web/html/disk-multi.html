@@ -428,7 +428,7 @@
                 <th class="disk-name">Name</th>
                 <th class="disk-zone">Zone</th>
                 <th class="disk-type">Type</th>
-                <th class="disk-size">Size (GB)</th>
+                <th class="disk-size">Size (GiB)</th>
                 <th class="disk-status">Status | Owner VM</th>
                 <th class="disk-tags">Tags</th>
                 <th class="disk-misc">Misc</th>
@@ -447,7 +447,7 @@
                 </td>
                 <td class="center-align">{{$disk.Zone}}</td>
                 <td class="center-align">{{$disk.DiskType}}</td>
-                <td class="center-align">{{$disk.DiskSize}}</td>
+                <td class="center-align">{{$disk.DiskSizeGiB}}</td>
                 <td class="center-align">{{$disk.Status}}
                     {{if $disk.OwnerVM.NameId}}<span class="disk-owner">VM: {{$disk.OwnerVM.NameId}}</span>{{end}}
                 </td>
@@ -499,7 +499,7 @@
                             <th>Connection</th>
                             <th>Zone</th>
                             <th>Type</th>
-                            <th>Size (GB)</th>
+                            <th>Size (GiB)</th>
                         </tr>
                         {{range $conn := .Connections}}
                         <tr class="create-row" data-connection="{{$conn.Name}}" data-provider="{{$conn.Provider}}">
@@ -638,7 +638,7 @@
         hint.textContent = '';
         if (range) {
             const [, min, max, unit] = range.split('|');
-            hint.textContent = `${min} - ${max} ${unit || 'GB'}`;
+            hint.textContent = `${min} - ${max} ${unit || 'GiB'}`;
         }
     }
 
@@ -739,7 +739,7 @@
                     Name: task.diskName,
                     Zone: task.zone,
                     DiskType: task.diskType,
-                    DiskSize: task.diskSize,
+                    DiskSizeGiB: task.diskSize,
                     TagList: tags
                 }
             }
@@ -838,7 +838,7 @@
 
         tr.appendChild(el('td', 'center-align', disk.Zone || ''));
         tr.appendChild(el('td', 'center-align', disk.DiskType || ''));
-        tr.appendChild(el('td', 'center-align', disk.DiskSize || ''));
+        tr.appendChild(el('td', 'center-align', disk.DiskSizeGiB || disk.DiskSize || ''));
         const statusTd = el('td', 'center-align', disk.Status || '');
         if (disk.OwnerVM && disk.OwnerVM.NameId) statusTd.appendChild(el('span', 'disk-owner', `VM: ${disk.OwnerVM.NameId}`));
         tr.appendChild(statusTd);

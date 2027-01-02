@@ -404,7 +404,7 @@ func (diskHandler *OpenstackDiskHandler) setterDisk(rawVolume volumes3.Volume) (
 			SystemId: rawVolume.ID,
 		},
 		DiskType:    "default",
-		DiskSize:    strconv.Itoa(rawVolume.Size),
+		DiskSizeGiB: strconv.Itoa(rawVolume.Size),
 		CreatedTime: rawVolume.CreatedAt,
 	}
 
@@ -521,8 +521,8 @@ func validationDiskReq(diskReq irs.DiskInfo, volumeClient *gophercloud.ServiceCl
 	return nil
 }
 func createDiskV2(diskReq irs.DiskInfo, volume2Client *gophercloud.ServiceClient) (volumes3.Volume, error) {
-	size, err := strconv.Atoi(diskReq.DiskSize)
-	if diskReq.DiskSize == "" || strings.ToLower(diskReq.DiskSize) == "default" {
+	size, err := strconv.Atoi(diskReq.DiskSizeGiB)
+	if diskReq.DiskSizeGiB == "" || strings.ToLower(diskReq.DiskSizeGiB) == "default" {
 		size = 1
 		err = nil
 	}
@@ -545,8 +545,8 @@ func createDiskV2(diskReq irs.DiskInfo, volume2Client *gophercloud.ServiceClient
 }
 
 func createDiskV3(diskReq irs.DiskInfo, volume3Client *gophercloud.ServiceClient) (volumes3.Volume, error) {
-	size, err := strconv.Atoi(diskReq.DiskSize)
-	if diskReq.DiskSize == "" || strings.ToLower(diskReq.DiskSize) == "default" {
+	size, err := strconv.Atoi(diskReq.DiskSizeGiB)
+	if diskReq.DiskSizeGiB == "" || strings.ToLower(diskReq.DiskSizeGiB) == "default" {
 		size = 1
 		err = nil
 	}

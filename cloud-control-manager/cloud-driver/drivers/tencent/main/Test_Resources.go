@@ -987,10 +987,10 @@ func handleDisk() {
 	handler := ResourceHandler.(irs.DiskHandler)
 
 	diskReqInfo := irs.DiskInfo{
-		IId:      irs.IID{NameId: "cb-disk-01"},
-		DiskType: "CLOUD_PREMIUM",
-		DiskSize: "20",
-		TagList:  testReourceTags,
+		IId:         irs.IID{NameId: "cb-disk-01"},
+		DiskType:    "CLOUD_PREMIUM",
+		DiskSizeGiB: "20",
+		TagList:     testReourceTags,
 	}
 
 	for {

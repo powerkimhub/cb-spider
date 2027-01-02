@@ -74,8 +74,8 @@ func handleDisk() {
 			// DiskType: "default",
 			// DiskType: "HDD",
 			DiskType: "SSD-Provisioned",
-			// DiskSize: "default",
-			DiskSize: "100",
+			// DiskSizeGiB: "default",
+			DiskSizeGiB: "100",
 
 			TagList: []irs.KeyValue{
 				{ Key: "aaa", Value: "aaaAAAAA"},

@@ -859,7 +859,19 @@ definitions:
         description: The time when the disk was created
         type: string
       DiskSize:
-        description: '"default", "50", "1000" (unit is GB)'
+        description: Legacy alias of DiskSizeGiB (same GiB value), kept for backward
+          compatibility
+        example: "100"
+        type: string
+      DiskSizeGB:
+        description: The same size in decimal GB (10^9 bytes), derived by the Spider
+          server from DiskSizeGiB in responses
+        example: "107"
+        type: string
+      DiskSizeGiB:
+        description: 'Disk size in GiB (2^30 bytes), the unit of the CSP disk APIs;
+          the primary field. Request: "", "default", "50", ...; response: set by the
+          driver'
         example: "100"
         type: string
       DiskType:
@@ -895,6 +907,8 @@ definitions:
     required:
     - CreatedTime
     - DiskSize
+    - DiskSizeGB
+    - DiskSizeGiB
     - DiskType
     - IId
     - Status
@@ -2728,7 +2742,7 @@ definitions:
           type: string
         type: array
       DiskSize:
-        description: Supported additional disk sizes (in GB).
+        description: Supported additional disk sizes (in GiB).
         items:
           type: string
         type: array
@@ -3504,8 +3518,13 @@ definitions:
       ReqInfo:
         properties:
           DiskSize:
-            description: 100 or default, if not specified, default is used (unit is
-              GB)
+            description: Legacy alias of DiskSizeGiB (same GiB value); if both are
+              set, they must be equal
+            example: "100"
+            type: string
+          DiskSizeGiB:
+            description: 'Disk size in GiB: 100 or default; if not specified, default
+              is used'
             example: "100"
             type: string
           DiskType:
@@ -3525,7 +3544,6 @@ definitions:
             example: us-east-1b
             type: string
         required:
-        - DiskSize
         - DiskType
         - Name
         type: object
@@ -3593,10 +3611,14 @@ definitions:
       ReqInfo:
         properties:
           Size:
+            description: Legacy alias of SizeGiB (same GiB value); if both are set,
+              they must be equal
             example: "150"
             type: string
-        required:
-        - Size
+          SizeGiB:
+            description: New disk size in GiB
+            example: "150"
+            type: string
         type: object
     required:
     - ConnectionName

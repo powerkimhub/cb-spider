@@ -55,8 +55,8 @@ func (diskHandler *KTVpcDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.D
 		return irs.DiskInfo{}, newErr
 	}
 
-	reqDiskType := diskReqInfo.DiskType // 'default', 'HDD' or 'SSD'
-	reqDiskSize := diskReqInfo.DiskSize // 10~2000(GB)
+	reqDiskType := diskReqInfo.DiskType    // 'default', 'HDD' or 'SSD'
+	reqDiskSize := diskReqInfo.DiskSizeGiB // 10~2000(GiB)
 
 	if strings.EqualFold(reqDiskType, "") || strings.EqualFold(reqDiskType, "default") {
 		reqDiskType = "SSD" // Default to SSD
@@ -590,7 +590,7 @@ func (diskHandler *KTVpcDiskHandler) mappingDiskInfo(volume volumes2.Volume) (ir
 			SystemId: volume.ID,
 		},
 		Zone:        volume.AvailabilityZone,
-		DiskSize:    strconv.Itoa(volume.Size),
+		DiskSizeGiB: strconv.Itoa(volume.Size),
 		Status:      convertDiskStatus(volume.Status),
 		CreatedTime: convertedTime,
 

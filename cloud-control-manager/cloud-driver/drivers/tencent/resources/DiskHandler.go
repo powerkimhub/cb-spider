@@ -73,7 +73,7 @@ func (DiskHandler *TencentDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs
 		return irs.DiskInfo{}, diskErr
 	}
 
-	diskSize, sizeErr := strconv.ParseUint(diskReqInfo.DiskSize, 10, 64)
+	diskSize, sizeErr := strconv.ParseUint(diskReqInfo.DiskSizeGiB, 10, 64)
 	if sizeErr != nil {
 		return irs.DiskInfo{}, sizeErr
 	}
@@ -343,7 +343,7 @@ func convertDiskInfo(diskResp *cbs.Disk) (irs.DiskInfo, error) {
 
 	diskInfo.IId = irs.IID{NameId: *diskResp.DiskName, SystemId: *diskResp.DiskId}
 	diskInfo.DiskType = *diskResp.DiskType
-	diskInfo.DiskSize = strconv.FormatInt(int64(*diskResp.DiskSize), 10)
+	diskInfo.DiskSizeGiB = strconv.FormatInt(int64(*diskResp.DiskSize), 10)
 	diskInfo.OwnerVM.SystemId = *diskResp.InstanceId
 	diskInfo.CreatedTime, _ = time.Parse("2006-01-02 15:04:05", *diskResp.CreateTime)
 	diskInfo.Status = convertTenStatusToDiskStatus(diskResp)
@@ -402,10 +402,10 @@ func validateDisk(diskReqInfo *irs.DiskInfo) error {
 	if diskReqInfo.DiskType == "" || diskReqInfo.DiskType == "default" {
 		diskReqInfo.DiskType = defaultType
 	}
-	if diskReqInfo.DiskSize == "" || diskReqInfo.DiskSize == "default" {
-		diskReqInfo.DiskSize = defaultSize
+	if diskReqInfo.DiskSizeGiB == "" || diskReqInfo.DiskSizeGiB == "default" {
+		diskReqInfo.DiskSizeGiB = defaultSize
 	}
-	if _, err := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64); err != nil {
+	if _, err := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64); err != nil {
 		cblogger.Error(err)
 		return err
 	}
@@ -413,7 +413,7 @@ func validateDisk(diskReqInfo *irs.DiskInfo) error {
 }
 
 func validateChangeDiskSize(diskInfo irs.DiskInfo, newSize string) error {
-	diskSize, err := strconv.ParseInt(diskInfo.DiskSize, 10, 64)
+	diskSize, err := strconv.ParseInt(diskInfo.DiskSizeGiB, 10, 64)
 	if err != nil {
 		cblogger.Error(err)
 		return err
@@ -424,7 +424,7 @@ func validateChangeDiskSize(diskInfo irs.DiskInfo, newSize string) error {
 		return err
 	}
 	if diskSize >= newDiskSize {
-		return errors.New("Target Disk Size: " + newSize + " must be larger than existing Disk Size " + diskInfo.DiskSize)
+		return errors.New("Target Disk Size: " + newSize + " must be larger than existing Disk Size " + diskInfo.DiskSizeGiB)
 	}
 	return nil
 }

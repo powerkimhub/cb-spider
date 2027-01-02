@@ -19,7 +19,7 @@ $CLIPATH/spctl -u "$SPIDER_USERNAME" -p "$SPIDER_PASSWORD" disk create -d \
       \"ReqInfo\": {
         \"Name\": \"${DISK_NAME}\",
         \"DiskType\": \"${DISK_TYPE}\",
-        \"DiskSize\": \"${DISK_SIZE}\"
+        \"DiskSizeGiB\": \"${DISK_SIZE}\"
       }
     }"
 echo "============== after create Disk: '${DISK_NAME}'"

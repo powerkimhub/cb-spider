@@ -1005,7 +1005,7 @@ func testDiskHandler(config Config) {
 		IId: irs.IID{
 			NameId: "mcb-test-disk",
 		},
-		DiskSize: "1",
+		DiskSizeGiB: "1",
 	}
 	delDiskIId := irs.IID{
 		NameId: "mcb-test-disk",

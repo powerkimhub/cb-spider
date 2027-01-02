@@ -9,6 +9,7 @@
 package commonruntime
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -160,6 +161,7 @@ func RegisterDisk(connectionName string, zoneId string, userIID cres.IID) (*cres
 	}
 	// set up Disk User IID for return info
 	getInfo.IId = userIID
+	cres.FillDiskSize(&getInfo)
 
 	return &getInfo, nil
 }
@@ -170,6 +172,9 @@ func RegisterDisk(connectionName string, zoneId string, userIID cres.IID) (*cres
 // (4) create spiderIID: {reqNameID, "driverNameID:driverSystemID"}
 // (5) insert spiderIID
 // (6) create userIID
+// ErrInvalidDiskRequest marks a Disk request that is invalid (client error).
+var ErrInvalidDiskRequest = errors.New("invalid Disk request")
+
 func CreateDisk(connectionName string, rsType string, reqInfo cres.DiskInfo, IDTransformMode string) (*cres.DiskInfo, error) {
 	cblog.Info("call CreateDisk()")
 
@@ -178,6 +183,12 @@ func CreateDisk(connectionName string, rsType string, reqInfo cres.DiskInfo, IDT
 	if err != nil {
 		cblog.Error(err)
 		return nil, err
+	}
+
+	// DiskSizeGiB is the primary field; DiskSize is its legacy alias (same GiB value)
+	if err := cres.NormalizeDiskSizeRequest(&reqInfo); err != nil {
+		cblog.Error(err)
+		return nil, fmt.Errorf("%w: %v", ErrInvalidDiskRequest, err)
 	}
 
 	// Subnet and Disk can be created in a specific Zone(Zone-Based Control).
@@ -305,6 +316,7 @@ func CreateDisk(connectionName string, rsType string, reqInfo cres.DiskInfo, IDT
 	// (6) create userIID: {reqNameID, driverSystemID}
 	//     ex) userIID {"seoul-service", "i-0bc7123b7e5cbf79d"}
 	info.IId = getUserIID(cres.IID{NameId: spiderIId.NameId, SystemId: spiderIId.SystemId})
+	cres.FillDiskSize(&info)
 
 	return &info, nil
 }
@@ -406,6 +418,7 @@ func ListDisk(connectionName string, rsType string) ([]*cres.DiskInfo, error) {
 			}
 		}
 
+		cres.FillDiskSize(&info)
 		infoList2 = append(infoList2, &info)
 	}
 
@@ -507,6 +520,7 @@ func GetDisk(connectionName string, rsType string, nameID string) (*cres.DiskInf
 		}
 	}
 
+	cres.FillDiskSize(&info)
 	return &info, nil
 }
 
@@ -678,6 +692,7 @@ func AttachDisk(connectionName string, diskName string, ownerVMName string) (*cr
 
 	// set OwnerVM's UserIID
 	info.OwnerVM = getUserIID(cres.IID{NameId: vmIIDInfo.NameId, SystemId: vmIIDInfo.SystemId})
+	cres.FillDiskSize(&info)
 
 	return &info, nil
 }

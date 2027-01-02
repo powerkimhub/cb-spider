@@ -74,8 +74,8 @@ func handleDisk() {
 			// DiskType: "default",
 			DiskType: "HDD",
 			// DiskType: "SSD",
-			// DiskSize: "default",
-			DiskSize: "50",
+			// DiskSizeGiB: "default",
+			DiskSizeGiB: "50",
 		}
 
 		vmIId := irs.IID{  // To attach disk

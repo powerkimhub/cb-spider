@@ -117,7 +117,7 @@ func (h *OracleDiskHandler) volumeToDiskInfo(v core.Volume) (irs.DiskInfo, error
 		info.CreatedTime = v.TimeCreated.Time
 	}
 	if v.SizeInGBs != nil {
-		info.DiskSize = strconv.FormatInt(*v.SizeInGBs, 10)
+		info.DiskSizeGiB = strconv.FormatInt(*v.SizeInGBs, 10)
 	}
 
 	// FreeformTags → TagList
@@ -257,10 +257,10 @@ func (h *OracleDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (irs.DiskInfo, 
 	}
 
 	var sizeInGBs *int64
-	if diskReqInfo.DiskSize != "" && diskReqInfo.DiskSize != "default" {
-		s, err := strconv.ParseInt(diskReqInfo.DiskSize, 10, 64)
+	if diskReqInfo.DiskSizeGiB != "" && diskReqInfo.DiskSizeGiB != "default" {
+		s, err := strconv.ParseInt(diskReqInfo.DiskSizeGiB, 10, 64)
 		if err != nil {
-			return irs.DiskInfo{}, fmt.Errorf("invalid disk size value: %s", diskReqInfo.DiskSize)
+			return irs.DiskInfo{}, fmt.Errorf("invalid disk size value: %s", diskReqInfo.DiskSizeGiB)
 		}
 		if s < 50 {
 			return irs.DiskInfo{}, fmt.Errorf("disk size must be at least 50 GB, got %d", s)

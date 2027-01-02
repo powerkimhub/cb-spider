@@ -84,8 +84,8 @@ func (diskHandler *NhnCloudDiskHandler) CreateDisk(diskReqInfo irs.DiskInfo) (ir
 		diskReqInfo.Zone = diskHandler.RegionInfo.Zone
 	}
 
-	reqDiskType := diskReqInfo.DiskType // 'default', 'General_HDD' or 'General_SSD'
-	reqDiskSize := diskReqInfo.DiskSize // 10~2000(GB)
+	reqDiskType := diskReqInfo.DiskType    // 'default', 'General_HDD' or 'General_SSD'
+	reqDiskSize := diskReqInfo.DiskSizeGiB // 10~2000(GiB)
 
 	if strings.EqualFold(reqDiskType, "") || strings.EqualFold(reqDiskType, "default") {
 		reqDiskType = HDD // In case, Volume Type is not specified.
@@ -236,7 +236,7 @@ func (diskHandler *NhnCloudDiskHandler) ChangeDiskSize(diskIID irs.IID, newDiskS
 		return false, newErr
 	}
 
-	curDiskSizeInt, err := strconv.Atoi(diskInfo.DiskSize)
+	curDiskSizeInt, err := strconv.Atoi(diskInfo.DiskSizeGiB)
 	if err != nil {
 		newErr := fmt.Errorf("Failed to Convert Current Disk Size to Int. type. [%v]", err)
 		cblogger.Error(newErr.Error())
@@ -622,7 +622,7 @@ func (diskHandler *NhnCloudDiskHandler) mappingDiskInfo(volume volumes.Volume) (
 			SystemId: volume.ID,
 		},
 		Zone:        volume.AvailabilityZone,
-		DiskSize:    strconv.Itoa(volume.Size),
+		DiskSizeGiB: strconv.Itoa(volume.Size),
 		Status:      convertDiskStatus(volume.Status),
 		CreatedTime: volume.CreatedAt,
 	}

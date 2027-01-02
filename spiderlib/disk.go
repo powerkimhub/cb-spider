@@ -2,6 +2,7 @@ package spiderlib
 
 import (
 	"context"
+	"fmt"
 
 	icon "github.com/cloud-barista/cb-spider/cloud-control-manager/cloud-driver/interfaces/connect"
 	cres "github.com/cloud-barista/cb-spider/cloud-control-manager/cloud-driver/interfaces/resources"
@@ -45,14 +46,28 @@ func diskDo[T any](ctx context.Context, d *DiskClient, f func(cres.DiskHandler) 
 	return withHandler(ctx, mk, f)
 }
 
-// Create creates a disk (req: IId.NameId, DiskType, DiskSize).
+// Create creates a disk (req: IId.NameId, DiskType, DiskSizeGiB). DiskSize is the legacy alias
+// of DiskSizeGiB (same GiB value); if both are set, they must be equal.
 func (d *DiskClient) Create(ctx context.Context, req DiskInfo) (DiskInfo, error) {
-	return diskDo(ctx, d, func(h cres.DiskHandler) (DiskInfo, error) { return h.CreateDisk(req) })
+	if err := cres.NormalizeDiskSizeRequest(&req); err != nil {
+		return DiskInfo{}, fmt.Errorf("spiderlib: %w", err)
+	}
+	return diskDo(ctx, d, func(h cres.DiskHandler) (DiskInfo, error) {
+		info, err := h.CreateDisk(req)
+		cres.FillDiskSize(&info)
+		return info, err
+	})
 }
 
 // List lists every disk visible in the region.
 func (d *DiskClient) List(ctx context.Context) ([]*DiskInfo, error) {
-	return diskDo(ctx, d, func(h cres.DiskHandler) ([]*DiskInfo, error) { return h.ListDisk() })
+	return diskDo(ctx, d, func(h cres.DiskHandler) ([]*DiskInfo, error) {
+		list, err := h.ListDisk()
+		for _, info := range list {
+			cres.FillDiskSize(info)
+		}
+		return list, err
+	})
 }
 
 // ListIID lists the IIDs of every disk visible in the region.
@@ -62,10 +77,14 @@ func (d *DiskClient) ListIID(ctx context.Context) ([]*IID, error) {
 
 // Get returns one disk.
 func (d *DiskClient) Get(ctx context.Context, iid IID) (DiskInfo, error) {
-	return diskDo(ctx, d, func(h cres.DiskHandler) (DiskInfo, error) { return h.GetDisk(iid) })
+	return diskDo(ctx, d, func(h cres.DiskHandler) (DiskInfo, error) {
+		info, err := h.GetDisk(iid)
+		cres.FillDiskSize(&info)
+		return info, err
+	})
 }
 
-// ChangeSize changes the size of a disk (in GB, as a string).
+// ChangeSize changes the size of a disk (in GiB, as a string).
 func (d *DiskClient) ChangeSize(ctx context.Context, iid IID, size string) (bool, error) {
 	return diskDo(ctx, d, func(h cres.DiskHandler) (bool, error) { return h.ChangeDiskSize(iid, size) })
 }
@@ -77,7 +96,11 @@ func (d *DiskClient) Delete(ctx context.Context, iid IID) (bool, error) {
 
 // Attach attaches a disk to a VM.
 func (d *DiskClient) Attach(ctx context.Context, disk IID, vm IID) (DiskInfo, error) {
-	return diskDo(ctx, d, func(h cres.DiskHandler) (DiskInfo, error) { return h.AttachDisk(disk, vm) })
+	return diskDo(ctx, d, func(h cres.DiskHandler) (DiskInfo, error) {
+		info, err := h.AttachDisk(disk, vm)
+		cres.FillDiskSize(&info)
+		return info, err
+	})
 }
 
 // Detach detaches a disk from a VM.

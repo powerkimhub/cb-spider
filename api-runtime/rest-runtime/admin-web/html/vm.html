@@ -3778,7 +3778,7 @@ THE SOFTWARE.
                     
                     const label = document.createElement('label');
                     label.htmlFor = `disk-${disk.IId.NameId}`;
-                    label.textContent = `${disk.IId.NameId} (${disk.DiskSize} GB)`;
+                    label.textContent = `${disk.IId.NameId} (${disk.DiskSizeGiB || disk.DiskSize} GiB)`;
                     
                     item.appendChild(checkbox);
                     item.appendChild(label);

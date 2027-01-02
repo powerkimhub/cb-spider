@@ -1481,6 +1481,9 @@ func fetchResourceInfoList(handler interface{}, rsType cres.RSType) ([]interface
 		return convertToInterfaceSlice(infoList), err
 	case cres.DISK:
 		infoList, err := handler.(cres.DiskHandler).ListDisk()
+		for _, info := range infoList {
+			cres.FillDiskSize(info)
+		}
 		return convertToInterfaceSlice(infoList), err
 	case cres.MYIMAGE:
 		infoList, err := handler.(cres.MyImageHandler).ListMyImage()
@@ -2010,6 +2013,7 @@ func GetCSPResourceInfo(connectionName string, rsType string, systemID string) (
 			cblog.Error(err)
 			return nil, err
 		}
+		cres.FillDiskSize(&result)
 		jsonResult, _ = json.Marshal(result)
 	case MYIMAGE:
 		result, err := handler.(cres.MyImageHandler).GetMyImage(iid)

@@ -1502,9 +1502,9 @@ func handleDisk() {
 	reqIID := irs.IID{NameId: "tag-test", SystemId: "vol-0d0bdcd08f027c2a1"}
 	reqKey := "tag3"
 	reqInfo := irs.DiskInfo{
-		IId:      reqIID,
-		DiskType: "gp2",
-		DiskSize: "50",
+		IId:         reqIID,
+		DiskType:    "gp2",
+		DiskSizeGiB: "50",
 
 		TagList: []irs.KeyValue{{Key: "Name1", Value: "Tag Name Value1"}, {Key: "Name2", Value: "Tag Name Value2"}},
 	}
