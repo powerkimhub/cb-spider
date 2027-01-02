@@ -34,7 +34,7 @@ type IbmVMHandler struct {
 	SearchService  *globalsearchv2.GlobalSearchV2
 }
 
-// myImageBootCapacity returns the boot volume capacity (GB) for a VM from a MyImage snapshot:
+// myImageBootCapacity returns the boot volume capacity (GiB) for a VM from a MyImage snapshot:
 // the snapshot's minimum capacity when no size is requested, otherwise the requested size,
 // which must not be smaller than the minimum capacity.
 func myImageBootCapacity(reqSize string, minCapacity *int64) (*int64, error) {
@@ -43,7 +43,7 @@ func myImageBootCapacity(reqSize string, minCapacity *int64) (*int64, error) {
 	}
 	size, err := strconv.ParseInt(reqSize, 10, 64)
 	if err != nil || size <= 0 {
-		return nil, fmt.Errorf("invalid RootDiskSize %q: it must be a positive integer (GB)", reqSize)
+		return nil, fmt.Errorf("invalid RootDiskSize %q: it must be a positive integer (GiB)", reqSize)
 	}
 	if minCapacity != nil && size < *minCapacity {
 		return nil, fmt.Errorf("RootDiskSizeGiB %dGiB is smaller than the MyImage minimum capacity %dGiB", size, *minCapacity)

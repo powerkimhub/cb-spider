@@ -476,7 +476,7 @@ func CloneVMInfo(srcInfo irs.VMInfo) irs.VMInfo {
 					KeyPairIId IID
 
 					RootDiskType    string  // "SSD(gp2)", "Premium SSD", ...
-					RootDiskSize    string  // "default", "50", "1000" (GB)
+					RootDiskSize    string  // "default", "50", "1000" (GiB)
 					RootDeviceName  string // "/dev/sda1", ...
 
 					DataDiskIIDs []IID

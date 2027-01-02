@@ -89,7 +89,7 @@ func (vmHandler *NhnCloudVMHandler) getRawVM(vmIId irs.IID) (servers.Server, err
 	}
 }
 
-// rootDiskSizeForImage returns the root volume size (GB) for the image: the image's MinDisk
+// rootDiskSizeForImage returns the root volume size (GiB) for the image: the image's MinDisk
 // raises the default size, but a requested size smaller than MinDisk is an error.
 func rootDiskSizeForImage(size, minDisk int, sizeRequested bool) (int, error) {
 	if size >= minDisk {
@@ -247,7 +247,7 @@ func (vmHandler *NhnCloudVMHandler) StartVM(vmReqInfo irs.VMReqInfo) (irs.VMInfo
 			return irs.VMInfo{}, newErr
 		}
 
-		// Volume Size must be more than 50GB and less than 1000GB (for Windows OS)
+		// Volume Size must be more than 50GiB and less than 1000GiB (for Windows OS)
 	} else {
 		sizeRequested := !strings.EqualFold(reqDiskSize, "") && !strings.EqualFold(reqDiskSize, "default")
 		if !sizeRequested {
@@ -261,7 +261,7 @@ func (vmHandler *NhnCloudVMHandler) StartVM(vmReqInfo irs.VMReqInfo) (irs.VMInfo
 			return irs.VMInfo{}, newErr
 		}
 
-		// Volume Size must be more than 20GB and less than 1000GB (for Linux OS)
+		// Volume Size must be more than 20GiB and less than 1000GiB (for Linux OS)
 		// u2 specs boot from the local disk and do not use the requested size
 		if !strings.EqualFold(nhnVMSpecType, "u2") {
 			if nhnImage, getErr := comimages.Get(vmHandler.VMClient, vmReqInfo.ImageIID.SystemId).Extract(); getErr == nil {
